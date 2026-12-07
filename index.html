@@ -275,6 +275,20 @@ body.menu::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.35);z-
 @media(min-width:901px){body:not(.out) .offtag{order:2;text-align:center}}
 #plaqFld .plaqph{margin:4px 0}
 #plaqFld.miss{outline:2px solid var(--or);outline-offset:4px;border-radius:6px}
+#printv{display:none}#printv.on{display:block;position:fixed;inset:0;z-index:9000;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch}
+body.pv-on{overflow:hidden}
+.pv-bar{position:sticky;top:0;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;background:#123d27;color:#fff;z-index:2}
+.pv-bar span{font-size:13px;flex:1;text-align:center}
+.pv-doc{max-width:900px;margin:0 auto;padding:14px;color:#14201a;font:13px/1.35 Arial,sans-serif}
+.pv-doc h1{font-size:20px;margin:0;color:#123d27}.pv-top{border-bottom:3px solid #e2561b;margin-bottom:8px;padding-bottom:6px}
+.pv-doc h3{font-size:15px;margin:14px 0 4px;color:#123d27;border-bottom:2px solid #1d5b3a;padding-bottom:2px;break-after:avoid}
+.pv-doc table{width:100%;border-collapse:collapse}.pv-t td,.pv-t th{border:1px solid #cfd8d1;padding:4px 6px;vertical-align:top;text-align:left}.pv-t th{background:#e8efe9;font-size:11px}
+.pv-t tr{break-inside:avoid}.pv-info td{padding:2px 8px 2px 0}.pv-info td:first-child{color:#4b564f;width:40%}
+.pv-sm{font-size:11px;color:#4b564f}.pv-r{font-weight:700;text-align:center;width:52px}.pv-r.ok{color:#1d7a45}.pv-r.no{color:#c62e1e}
+.pv-ph{width:40%}.pv-ph img{width:64px;height:64px;object-fit:cover;margin:1px;border-radius:3px}
+.pv-plaq img{max-height:220px;max-width:48%;margin:2px 6px 2px 0;border:1px solid #cfd8d1}
+.pv-sig{display:flex;gap:10px;flex-wrap:wrap}.pv-sig figure{margin:0;flex:1;min-width:160px;text-align:center}.pv-sig img{height:70px;max-width:100%}.pv-sig figcaption{border-top:1px solid #14201a;margin-top:4px;padding-top:2px}
+@media print{body.pv-on>*:not(#printv){display:none!important}#printv.on{position:static;overflow:visible}.pv-bar{display:none!important}.pv-doc{padding:0;max-width:none}@page{margin:10mm}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1344,7 +1358,7 @@ const TN={R:'Recebimento',E:'Entrega',M:'Montagem inicial',T:'Entrega'},TS={R:'R
 const SUB_TR_E='Entrega – transferência para outra loja',SUB_TR_R='Recebimento de transferência';
 const SUB={R:['Recebimento de fábrica (novo)',SUB_TR_R,'Recebimento de seminovos','Recebimento de feira','Recebimento (outro)'],E:['Entrega ao cliente',SUB_TR_E,'Entrega para feira','Entrega (outra)']};
 const tn=r=>r.subtipo||(r.tipo==='T'?SUB_TR_E:TN[r.tipo]);
-const MAXF=3,MAXA=30,MAXMB=15,blob=(id,w)=>String(id).startsWith('loc_')?(LOCURL[id]||''):'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+(w||600),fileUrl=id=>'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view';
+const MAXF=3,MAXA=30,MAXMB=15,blob=(id,w)=>LOCURL[id]||(String(id).startsWith('loc_')?'':'https://lh3.googleusercontent.com/d/'+encodeURIComponent(id)+'=w'+(w||320)),fileUrl=id=>'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view';
 const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 const HEAD=['chassi','data','implemento','serie','modelo','cliente','loja','endereco','horimetro','trilha','origem','destino','transporte','motivo','nf','cidade','subtipo','obs','vistoriador','responsavel','motorista'];
 
@@ -1434,7 +1448,7 @@ function renderDet(r){if(!r){$('fDet').innerHTML='';return}
  const it=r.itens||{},list=itemsFor(r.maq,r.tipo),resp=list.filter(x=>it[x.k]&&it[x.k].r).length,n=nNo(r);
  const info=[['Máquina',mName(r.maq)+(r.implemento?' – '+r.implemento:'')],['Tipo',tn(r)],['Data',fdate(r.data)],['Cliente',r.cliente],['Loja',r.tipo!=='T'&&r.loja],['Origem',r.origem],['Destino',r.destino],['Transportadora / placa',r.transporte],['Nota fiscal',r.nf||r.ov],['Cidade',r.cidade],['Resultado',r.nota!==''&&r.nota!==undefined?fnota(r)+'%':''],['Motivo',r.motivo],['Endereço',r.endereco],['Série',r.serie],['Modelo',r.modelo],['Horímetro / hora motor',r.horimetro&&r.horimetro+' h'],['Hora trilha',r.trilha&&r.trilha+' h'],['Vistoriador',r.vistoriador],['Entregou / recebeu',r.responsavel],['Motorista',r.motorista]].filter(x=>x[1]);
  let h='<div class="card sec"><div class="row" style="justify-content:space-between"><h3 style="font-size:24px">'+tn(r)+' de '+esc(fdate(r.data))+'</h3><div class="row">'+
-  (canEditRec(r)?'<button class="btn" type="button" id="dEdit">Editar</button>':'')+'<button class="btn pri" type="button" id="dPdf">Gerar PDF</button><button class="btn" type="button" id="dCopy">Copiar resumo</button><a class="btn" id="dWa" target="_blank" rel="noopener">WhatsApp</a>'+(isAdmin?'<button class="btn dang" type="button" id="dDel">Excluir</button>':'')+'</div></div>'+
+  (canEditRec(r)?'<button class="btn" type="button" id="dEdit">Editar</button>':'')+'<button class="btn pri" type="button" id="dPdf">Gerar PDF</button><button class="btn" type="button" id="dPdfD">PDF no Drive</button><button class="btn" type="button" id="dCopy">Copiar resumo</button><a class="btn" id="dWa" target="_blank" rel="noopener">WhatsApp</a>'+(isAdmin?'<button class="btn dang" type="button" id="dDel">Excluir</button>':'')+'</div></div>'+
   anaHTML(r)+'<dl>'+info.map(x=>'<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>').join('')+'</dl>'+
   (r.tipo==='T'?'':'<p class="small muted">'+resp+' de '+list.length+' itens respondidos · '+nFotos(r)+' fotos · <b style="color:var(--no)">'+n+' com problema</b></p>');
  {const pq=(it[PLAQ]||{}).p||[];if(pq.length)h+='<h3 class="dsec">Plaqueta do chassi</h3><div class="dph">'+pq.map(id=>'<button type="button" data-big="'+esc(id)+'" data-cap="Plaqueta do chassi"><img loading="lazy" src="'+blob(id)+'" alt="Foto da plaqueta do chassi"></button>').join('')+'</div>'}
@@ -1450,7 +1464,7 @@ function renderDet(r){if(!r){$('fDet').innerHTML='';return}
  $('dBy').textContent='Registrado por '+(r.autorNome||'—')+(r.atualizadoEm?' · atualizado em '+new Date(r.atualizadoEm).toLocaleString('pt-BR'):'');
  $('dWa').href='https://wa.me/?text='+encodeURIComponent(resumo(r));
  $('dEdit')&&($('dEdit').onclick=()=>openForm({rec:r}));
- $('dPdf').onclick=()=>gerarPdf(r);
+ $('dPdf').onclick=()=>pdfRapido(r);$('dPdfD').onclick=()=>gerarPdf(r);
  $('dCopy').onclick=()=>copiar(resumo(r),'Resumo copiado. Cole no WhatsApp ou e-mail.');
  $('dDel')&&($('dDel').onclick=async()=>{if(!await ask('Excluir vistoria?',tn(r)+' de '+fdate(r.data)+' do chassi '+r.chassi+' será apagada para todos.','Excluir'))return;
   try{await api('deleteRegistro',r.id);all=all.filter(x=>x.id!==r.id);delete fullBy[r.chassi];toast('Registro excluído.');curId=null;fillLists();renderList();renderMov();openFicha(r.chassi)}catch(e){toast(e.message||'Erro ao excluir.')}})}
@@ -1477,7 +1491,7 @@ function openForm({tipo,ch,rec,receber}={}){
  form.itens=form.itens||{};
  $('frTitle').textContent=rec?'Editar vistoria':form.transfId?'Receber máquina transferida':'Nova vistoria';
  fillLists();for(const k of HEAD)$(k).value=form[k]||'';if(!form.data){form.data=today();$('data').value=form.data}
- renderAll();show('vForm');sigLoad(form.assinaturas);if(!rec&&!form.maq)$('mqGrid').querySelector('button').focus()}
+ renderAll();show('vForm');sigLoad(form.assinaturas);setTimeout(()=>{bgUp();bgUp()},600);if(!rec&&!form.maq)$('mqGrid').querySelector('button').focus()}
 const PLAQ='_plaqueta';
 function renderPlaq(){const el=$('plaqPh');if(!el||!form)return;const p=((form.itens||{})[PLAQ]||{}).p||[];
  el.innerHTML=p.map((id,i)=>'<span class="th"><img src="'+blob(id)+'" alt="Plaqueta do chassi '+(i+1)+'" data-big="'+esc(id)+'"><button type="button" class="rm" data-rm="'+i+'" aria-label="Remover foto">×</button></span>').join('')+
@@ -1505,7 +1519,7 @@ function renderAll(){const m=M[form.maq];renderAx();renderPlaq();
 function itemHTML(x){const a=form.itens[x.k]||{},M_=form.tipo==='M',p=a.p||[],need=a.r&&a.r!=='NA'&&!p.length;
  return '<div class="it'+(isProb(x,a)?' isN':'')+'" data-k="'+x.k+'"><span class="lb">'+esc(x.l)+(M_&&x.neg?' <span class="hint">Sim = problema</span>':'')+'</span><span class="seg">'+['S','N','NA'].map(v=>{const on=a.r===v,cls=on?(v==='NA'?'NA':isProb(x,{r:v})?'N':'S'):'';return '<button type="button" data-v="'+v+'" class="'+cls+'" aria-pressed="'+on+'">'+rTxt(v,form.tipo)+'</button>'}).join('')+'</span>'+
   (x.f?'<div class="ex">'+x.f.map(([fk,fl])=>'<input data-f="'+esc(fk)+'" placeholder="'+esc(fl)+'" aria-label="'+esc(x.l+' – '+fl)+'" value="'+esc((a.f||{})[fk]||'')+'">').join('')+'</div>':'')+
-  '<div class="ph">'+p.map((id,i)=>'<span class="th"><img src="'+blob(id)+'" alt="Foto '+(i+1)+'" data-big="'+esc(id)+'"><button type="button" class="rm" data-rm="'+i+'" aria-label="Remover foto">×</button></span>').join('')+
+  '<div class="ph">'+p.map((id,i)=>'<span class="th"><img loading="lazy" decoding="async" src="'+blob(id)+'" alt="Foto '+(i+1)+'" data-big="'+esc(id)+'"><button type="button" class="rm" data-rm="'+i+'" aria-label="Remover foto">×</button></span>').join('')+
   (p.length<MAXF?'<button type="button" class="cam'+(need?' need':'')+'" data-cam="1">'+CAM+(p.length?'Mais foto':need?'Foto obrigatória':'Tirar foto')+'</button>':'')+
   (isProb(x,a)||a.o?'':'<button class="lnk" type="button" data-addob="1">+ observação</button>')+'</div>'+
   '<div class="ob"'+(isProb(x,a)||a.o?'':' hidden')+'><input data-o="1" placeholder="O que foi encontrado? (avaria, falta…)" value="'+esc(a.o||'')+'"></div></div>'}
@@ -1528,13 +1542,14 @@ $('secs').addEventListener('click',e=>{const b=e.target.closest('button,img[data
   const x=itemsFor(form.maq,form.tipo).find(i=>i.k===k);if(isProb(x,a)&&!a.o){const r2=$('secs').querySelector('.it[data-k="'+k+'"] [data-o]');r2&&r2.focus()}}});
 $('secs').addEventListener('input',e=>{const row=e.target.closest('.it');if(!row)return;const a=form.itens[row.dataset.k]=form.itens[row.dataset.k]||{};
  if(e.target.dataset.f){a.f=a.f||{};a.f[e.target.dataset.f]=e.target.value}else if(e.target.dataset.o)a.o=e.target.value;saveDraft()});
-async function shrink(file){try{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});const s=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+async function shrink(file){try{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});const s=Math.min(1,1280/Math.max(bmp.width,bmp.height));
  const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
- const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));return b||file}catch(e){return file}}
+ const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.72));return b||file}catch(e){return file}}
 $('fileIn').addEventListener('change',async()=>{const f=$('fileIn').files[0],k=pendK;pendK=null;if(!f||!k)return;
  const row=k===PLAQ?$('plaqFld'):$('secs').querySelector('.it[data-k="'+k+'"]'),cb=row&&row.querySelector('[data-cam]');if(cb){cb.classList.add('busy');cb.lastChild.textContent='Enviando…'}
  try{const b=await shrink(f);const type=['image/jpeg','image/png','image/webp','image/gif'].includes(b.type)?b.type:'image/jpeg';
-  const res=await upFile(b,type,k===PLAQ?'plaqueta-chassi.jpg':'foto-'+k+'.jpg');const a=form.itens[k]=form.itens[k]||{};a.p=(a.p||[]).concat(res.id).slice(0,MAXF);saveDraft()}
+  const nm=k===PLAQ?'plaqueta-chassi.jpg':'foto-'+k+'.jpg';let res;try{res=await guardarLocal(b,type,nm)}catch(e2){res=await upFile(b,type,nm)}
+  const a=form.itens[k]=form.itens[k]||{};a.p=(a.p||[]).concat(res.id).slice(0,MAXF);saveDraft();setTimeout(()=>{bgUp();bgUp()},50)}
  catch(e){toast(e.message||'Não foi possível enviar a foto. Tente de novo.')}
  if(k===PLAQ)renderPlaq();else rowRefresh(k);updProg()});
 for(const k of HEAD)$(k).addEventListener('input',()=>{form[k]=$(k).value;saveDraft()});
@@ -1594,6 +1609,7 @@ $('fm').addEventListener('submit',async e=>{e.preventDefault();if(!db){toast('Ba
  const sf=sigFaltando();if(sf.length){toast('Falta assinar: '+sf.map(k=>SIGS[k]).join(' e ')+'.');sigSt[sf[0]].el.scrollIntoView({behavior:'smooth',block:'center'});return}
  const semObs=list.filter(x=>isProb(x,form.itens[x.k])&&!(form.itens[x.k].o||'').trim()).length;
  if(semObs&&!await ask('Problemas sem descrição',semObs+' item(ns) com problema estão sem observação. Salvar mesmo assim?','Salvar assim'))return;
+ if(navigator.onLine&&locIdsForm().length){$('btSave').disabled=true;await esperarFotos(n=>{$('btSave').textContent='Enviando fotos… faltam '+n})}
  const now=new Date().toISOString(),body={maq:form.maq,tipo:form.tipo};
  for(const k of HEAD)body[k]=form[k]||'';
  if(body.tipo==='T'){body.loja=body.destino;for(const k of['origem','destino'])body[k]=body[k].trim()}else{for(const k of['destino','motivo'])body[k]='';if(!(body.tipo==='R'&&body.subtipo===SUB_TR_R))body.origem=''}
@@ -1881,13 +1897,39 @@ function sigHTML(r){const a=r.assinaturas||{};const ks=Object.keys(SIGS).filter(
  return '<h3 class="dsec">Assinaturas</h3><div class="sigv">'+ks.map(k=>'<figure><img src="'+blob(a[k],800)+'" alt="Assinatura: '+esc(SIGS[k])+'"><figcaption>'+esc(SIGS[k])+(k==='vist'&&r.vistoriador?' · '+esc(r.vistoriador):k==='resp'&&r.responsavel?' · '+esc(r.responsavel):k==='mot'&&r.motorista?' · '+esc(r.motorista):'')+'</figcaption></figure>').join('')+'</div>'}
 
 // ---------- PDF ----------
-async function gerarPdf(r){const b=$('dPdf');if(b){b.disabled=true;b.textContent='Gerando PDF…'}
+async function gerarPdf(r){const b=$('dPdfD');if(b){b.disabled=true;b.textContent='Gerando… (até 1 min)'}
  try{const layout=secsFor(r.maq,r.tipo).map(s=>({t:s.t,i:s.i.map(x=>({k:x.k,l:x.l,f:x.f||[]}))}));
   const res=await api('gerarPdf',r.id,{layout,maquina:mName(r.maq),tipo:tn(r),resp:rTxtMap(r.tipo),status:stTxt(r)});
   $('mT').textContent='PDF pronto';$('mB').innerHTML='O PDF foi salvo no Google Drive. <a href="'+esc(res.url)+'" target="_blank" rel="noopener" style="color:var(--g);font-weight:700">Abrir PDF</a>';
   $('mIn').hidden=true;$('mYes').textContent='Fechar';$('mNo').hidden=true;$('mdl').classList.add('on');$('mYes').onclick=()=>{$('mdl').classList.remove('on');$('mNo').hidden=false}}
- catch(e){toast(e.message||'Não foi possível gerar o PDF.')}finally{if(b){b.disabled=false;b.textContent='Gerar PDF'}}}
+ catch(e){toast(e.message||'Não foi possível gerar o PDF.')}finally{if(b){b.disabled=false;b.textContent='PDF no Drive'}}}
 function rTxtMap(tipo){return{S:rTxt('S',tipo),N:rTxt('N',tipo),NA:rTxt('NA',tipo)}}
+
+// ---------- PDF rápido: monta a página no próprio celular e abre "Imprimir / Salvar como PDF" ----------
+async function pdfRapido(r){const it=r.itens||{},a=r.assinaturas||{};
+ const info=[['Tipo',tn(r)],['Máquina',mName(r.maq)+(r.implemento?' – '+r.implemento:'')],['Chassi',r.chassi],['Data',fdate(r.data)],['Status',stTxt(r)],['Cliente',r.cliente],['Loja',r.tipo!=='T'&&r.loja],['Origem',r.origem],['Destino',r.destino],['Série',r.serie],['Modelo',r.modelo],['Nota fiscal',r.nf||r.ov],['Cidade',r.cidade],['Transportadora / placa',r.transporte],['Endereço / fazenda',r.endereco],['Horímetro',r.horimetro&&r.horimetro+' h'],['Hora trilha',r.trilha&&r.trilha+' h'],['Resultado',r.nota!==''&&r.nota!==undefined?fnota(r)+'%':''],['Itens com problema',r.nprob],['Registrado por',r.autorNome]].filter(x=>x[1]!==''&&x[1]!==undefined&&x[1]!==null&&x[1]!==false);
+ const ph=(ids,w)=>(ids||[]).map(id=>'<img src="'+blob(id,w||360)+'" alt="">').join('');
+ let h='<div class="pv-top"><h1>Agrosul – Check-list de Máquinas</h1><div>'+esc(tn(r))+' · Chassi '+esc(r.chassi)+' · '+esc(fdate(r.data))+'</div></div>';
+ h+='<table class="pv-info">'+info.map(x=>'<tr><td>'+esc(x[0])+'</td><td><b>'+esc(String(x[1]))+'</b></td></tr>').join('')+'</table>';
+ const pq=(it[PLAQ]||{}).p||[];if(pq.length)h+='<h3>Plaqueta do chassi</h3><div class="pv-plaq">'+ph(pq,900)+'</div>';
+ const usadas={};
+ for(const s of secsFor(r.maq,r.tipo)){h+='<h3>'+esc(s.t)+'</h3><table class="pv-t"><tr><th>Item</th><th>Resp.</th><th>Fotos</th></tr>';
+  for(const x of s.i){usadas[x.k]=1;const v=it[x.k]||{};const campos=(x.f||[]).map(([fk,fl])=>v.f&&v.f[fk]?esc(fl)+': '+esc(v.f[fk]):'').filter(Boolean).join(' · ');
+   h+='<tr><td>'+esc(x.l)+(campos?'<div class="pv-sm">'+campos+'</div>':'')+(v.o?'<div class="pv-sm"><b>Obs.:</b> '+esc(v.o)+'</div>':'')+'</td><td class="pv-r '+(v.r==='N'?'no':v.r==='S'?'ok':'')+'">'+esc(rTxt(v.r,r.tipo))+'</td><td class="pv-ph">'+ph(v.p)+'</td></tr>'}
+  h+='</table>'}
+ const ext=Object.keys(it).filter(k=>!usadas[k]&&it[k]&&it[k].r);
+ if(ext.length)h+='<h3>Outras perguntas</h3><table class="pv-t">'+ext.map(k=>'<tr><td>'+esc(it[k].l||k)+'</td><td class="pv-r">'+esc(rTxt(it[k].r,r.tipo))+'</td><td class="pv-ph">'+ph(it[k].p)+'</td></tr>').join('')+'</table>';
+ if(r.obs)h+='<h3>Observações gerais</h3><p style="white-space:pre-wrap">'+esc(r.obs)+'</p>';
+ const ks=Object.keys(SIGS).filter(k=>a[k]);
+ if(ks.length)h+='<h3>Assinaturas</h3><div class="pv-sig">'+ks.map(k=>'<figure><img src="'+blob(a[k],600)+'" alt=""><figcaption>'+esc(k==='vist'?(r.vistoriador||''):k==='resp'?(r.responsavel||''):(r.motorista||''))+'<br><small>'+esc(SIGS[k])+'</small></figcaption></figure>').join('')+'</div>';
+ let v=$('printv');if(!v){v=document.createElement('div');v.id='printv';document.body.appendChild(v)}
+ v.innerHTML='<div class="pv-bar"><button type="button" class="btn" id="pvFechar">Fechar</button><span id="pvSt">Carregando fotos…</span><button type="button" class="btn pri" id="pvImp" disabled>Salvar PDF / Imprimir</button></div><div class="pv-doc">'+h+'</div>';
+ v.classList.add('on');document.body.classList.add('pv-on');v.scrollTop=0;
+ $('pvFechar').onclick=()=>{v.classList.remove('on');document.body.classList.remove('pv-on')};
+ $('pvImp').onclick=()=>{try{window.print()}catch(e){toast('Este celular não abriu a impressão. Use "PDF no Drive".')}};
+ const imgs=[...v.querySelectorAll('.pv-doc img')];let feitas=0;
+ await Promise.race([Promise.all(imgs.map(im=>im.complete?1:new Promise(ok=>{im.addEventListener('load',ok,{once:true});im.addEventListener('error',ok,{once:true})}).then(()=>{feitas++;const st=$('pvSt');if(st)st.textContent='Carregando fotos… '+feitas+'/'+imgs.length}))),new Promise(ok=>setTimeout(ok,25000))]);
+ const st=$('pvSt');if(st)st.textContent='Pronto';const b=$('pvImp');if(b)b.disabled=false}
 
 // ---------- offline: fila no aparelho ----------
 const IDB={db:null};
@@ -1931,7 +1973,7 @@ function renderFila(){const f=fila(),n=f.length;$('nvFila').hidden=!n;$('filaN')
 document.addEventListener('click',async e=>{if(e.target.id==='filaEnviar'){sincronizar(true);return}
  const d=e.target.closest('[data-qdel]');if(d){if(!await ask('Excluir vistoria guardada?','Ela ainda não foi enviada e será perdida, com as fotos.','Excluir'))return;const q=fila().find(x=>x.qid===d.dataset.qdel);if(q)for(const lid of idsLocais(q.body))idbDel(lid);setFila(fila().filter(x=>x.qid!==d.dataset.qdel))}});
 $('nvFila').onclick=()=>{show('vPainel');renderPainel();$('pFila').scrollIntoView({behavior:'smooth'})};
-window.addEventListener('online',()=>{toast('Internet de volta.');$('offTag').hidden=true;if(me)carregar(true);sincronizar()});
+window.addEventListener('online',()=>{toast('Internet de volta.');$('offTag').hidden=true;if(me)carregar(true);sincronizar();bgUp();bgUp()});
 window.addEventListener('offline',()=>{toast('Sem internet: você pode continuar e salvar no aparelho.');$('offTag').hidden=false;$('offTag').textContent='Sem internet';renderFila()});
 setInterval(()=>{if(fila().length&&navigator.onLine)sincronizar()},60000);
 carregarLocais();
@@ -1940,6 +1982,26 @@ $('nvMenu').onclick=()=>document.body.classList.toggle('menu');
 $('sideNav').addEventListener('click',e=>{if(e.target.closest('button'))document.body.classList.remove('menu')});
 $('nvConta').addEventListener('click',()=>document.body.classList.remove('menu'));
 document.addEventListener('click',e=>{if(document.body.classList.contains('menu')&&!e.target.closest('.top'))document.body.classList.remove('menu')});
+
+// ---------- Envio das fotos em segundo plano (a foto aparece na hora; sobe enquanto a pessoa continua) ----------
+let bgRun=0,bgErr='';const bgBusy=new Set();
+function locIdsForm(){const ids=[];if(!form)return ids;for(const k in form.itens||{})for(const p of (form.itens[k].p||[]))if(String(p).startsWith('loc_'))ids.push(p);return ids}
+function trocarId(loc,real){if(LOCURL[loc])LOCURL[real]=LOCURL[loc];let achou=false;
+ if(form)for(const k in form.itens||{}){const a=form.itens[k];if(a&&a.p){const i=a.p.indexOf(loc);if(i>=0){a.p[i]=real;achou=true}}}
+ if(achou){for(const el of document.querySelectorAll('[data-big="'+loc+'"]'))el.setAttribute('data-big',real);idbDel(loc);saveDraft()}}
+async function bgUp(){if(bgRun>=2||!navigator.onLine||!form||!me)return;bgRun++;bgErr='';
+ try{while(form&&navigator.onLine){const ids=locIdsForm().filter(id=>!bgBusy.has(id)).slice(0,3);if(!ids.length)break;ids.forEach(i=>bgBusy.add(i));
+   try{const lista=[];for(const id of ids){const v=await idbGet(id);if(v&&v.blob)lista.push({id,b64:await b64(v.blob),mime:v.type||'image/jpeg',nome:v.name||'foto.jpg'})}
+    if(!lista.length)break;
+    const r=await api('uploadFiles',lista.map(x=>({b64:x.b64,mime:x.mime,nome:x.nome})));
+    (r.arquivos||[]).forEach((a,i)=>{if(a&&a.id)trocarId(lista[i].id,a.id)})}
+   catch(e){bgErr=e.message||'erro';break}
+   finally{ids.forEach(i=>bgBusy.delete(i))}}}
+ finally{bgRun--}}
+async function esperarFotos(cb){const t0=Date.now();let tent=0;
+ while(navigator.onLine&&locIdsForm().length&&Date.now()-t0<300000){cb(locIdsForm().length);
+  if(bgRun===0){if(bgErr&&++tent>2)break;bgUp();bgUp()}await new Promise(r=>setTimeout(r,400))}
+ while(bgRun>0)await new Promise(r=>setTimeout(r,200))}
 
 // ---------- servidor (Google Apps Script) ----------
 const API_URL='https://script.google.com/macros/s/AKfycbxxkJ1pgaLS4wzP3LOrA0IsRLPJwi_oIf1kv1JD9WMwQWt4S_6Rr1IBz99u8v8mtyu9gg/exec';
@@ -2013,6 +2075,9 @@ $('trpForm').addEventListener('submit',async e=>{e.preventDefault();const lin=id
 
 // ---------- app instalado (fora do Google): service worker ----------
 if(NO_GOOGLE&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').then(rg=>{try{rg.update()}catch(e){}}).catch(()=>{});{const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;const f=document.getElementById('vForm');if(f&&f.classList.contains('on'))return;rl=true;location.reload()})}}
+
+// Foto que não abriu pelo endereço rápido: tenta o endereço de miniatura do Drive
+document.addEventListener('error',e=>{const im=e.target;if(!im||im.tagName!=='IMG'||im.dataset.fb)return;const m=/lh3\.googleusercontent\.com\/d\/([^=?]+)=w(\d+)/.exec(im.src||'');if(!m)return;im.dataset.fb='1';im.src='https://drive.google.com/thumbnail?id='+m[1]+'&sz=w'+m[2]},true);
 
 }
 </script>
