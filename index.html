@@ -709,6 +709,35 @@ Antena|chassi:Nº de série da antena|modelo:Modelo da antena
 Chave de ignição
 Suporte da antena`;
 
+// Linha amarela: check-list básico, no mesmo jeito do trator (cabine → teto → volta por fora → rodado → implemento → motor)
+const RODAS=`#Rodado
+@pneus
+Pneus avulsos (para montar)|qtd:Quantidade|medida:Medida|marca:Marca`;
+const ESTEIRAS=`#Material rodante
+Esteira lado esquerdo
+Esteira lado direito`;
+const AMARELA=(rodado,impl)=>`#Dentro da cabine
+Inspecionar visualmente a cabine
+Limpeza da cabine
+Chave de ignição
+Nível de combustível
+Monitor|chassi:Nº de série do monitor
+Manual do operador
+#Teto e lado de fora da cabine (antes de descer)
+Antena|chassi:Nº de série da antena|modelo:Modelo da antena
+Giro flex
+Faróis de serviço
+Espelhos retrovisores
+#Volta por fora da máquina
+Inspecionar parte externa do equipamento
+Etiquetas do equipamento
+Adesivos Agrosul
+${rodado}
+#Implemento
+${impl}
+Cilindros e mangueiras hidráulicas
+#Motor: níveis e filtros (capô aberto)
+@motor`;
 const MAQ=[
 {id:'TR',n:'Trator',d:'Séries 3, 5, 6, 7, 8 e 9',h:['horimetro','serie'],modelos:['3','5','6','7','8','9'],
 re:`#Dentro da cabine
@@ -1192,7 +1221,7 @@ Outros
 Montagem dos bicos (transporte em prancha individual)
 Destravamento (transporte em prancha individual)
 Outros`},
-{id:'GF',linha:'implementos',n:'Guincho / conjunto frontal',d:'Concha e acessórios',h:[],
+{id:'GF',linha:'implementos',oculto:true,n:'Guincho / conjunto frontal (antigo)',d:'Agora faz parte do Implemento',h:[],
 re:`#Guincho / conjunto frontal
 Manual do operador
 Pé de apoio
@@ -1205,7 +1234,7 @@ Bloco de acionamento
 Joystick
 Mangueiras
 Concha`},
-{id:'IMP',linha:'implementos',n:'Implemento',d:'Grade, carreta, triturador…',h:['implemento'],
+{id:'IMP',linha:'implementos',n:'Implemento',d:'Grade, carreta, guincho frontal…',h:['implemento'],
 re:`#Implemento
 Parte externa do equipamento
 Parte interna do equipamento
@@ -1229,124 +1258,31 @@ Bicos de aplicação|qtd:Qtd.
 Quantidade de itens recebidos|qtd:Qtd.
 Escada
 Pneus avulsos (para montar)|qtd:Quantidade|medida:Medida|marca:Marca
-Avarias`},
-{id:'RE',n:'Retroescavadeira',d:'Carregadeira + retro',linha:'amarela',h:['horimetro'],
-re:`#Dentro da cabine
-@cab_la
-#Teto e lado de fora da cabine (antes de descer)
-@teto_la
-#Volta por fora da máquina
-@ext_la
-#Rodado
-@pneus
-Pacotes de parafusos das rodas
-Pneus avulsos (para montar)|qtd:Quantidade|medida:Medida|marca:Marca
-#Carregadeira (frente)
-Caçamba frontal
-Lâmina / dentes da caçamba frontal
-Engate rápido frontal
-#Retroescavadeira (traseira)
-Patolas (estabilizadores)
-Caçamba da retro|medida:Largura
-Dentes da caçamba da retro
-Lança e braço
-@hidr_la
-#Motor: níveis e filtros (capô aberto)
-@motor`},
-{id:'ES',n:'Escavadeira',d:'Sobre esteira',linha:'amarela',h:['horimetro'],
-re:`#Dentro da cabine
-@cab_la
-#Teto e lado de fora da cabine (antes de descer)
-@teto_la
-#Volta por fora da máquina
-@ext_la
-#Material rodante
-@esteira
-#Implemento
-Lâmina frontal (se houver)
-Lança e braço
-Caçamba|medida:Capacidade
-Dentes da caçamba
-Engate rápido
-@hidr_la
-#Motor: níveis e filtros (capô aberto)
-@motor`},
-{id:'PCG',n:'Pá carregadeira',d:'Sobre rodas',linha:'amarela',h:['horimetro'],
-re:`#Dentro da cabine
-@cab_la
-#Teto e lado de fora da cabine (antes de descer)
-@teto_la
-#Volta por fora da máquina
-@ext_la
-#Rodado
-@pneus
-Pacotes de parafusos das rodas
-Pneus avulsos (para montar)|qtd:Quantidade|medida:Medida|marca:Marca
-#Implemento (frente)
-Caçamba|medida:Capacidade
-Lâmina de corte / dentes
-Braços de levante
-Engate rápido
-@hidr_la
-#Motor: níveis e filtros (capô aberto)
-@motor`},
-{id:'MN',n:'Motoniveladora',d:'Lâmina niveladora',linha:'amarela',h:['horimetro'],
-re:`#Dentro da cabine
-@cab_la
-#Teto e lado de fora da cabine (antes de descer)
-@teto_la
-#Volta por fora da máquina
-@ext_la
-#Rodado
+Avarias
+#Guincho / conjunto frontal (se for o caso)
+Pé de apoio
+Pinos
+Travas dos pinos
+Pistões
+Gancho
+Bloco de acionamento
+Joystick
+Concha`},
+{id:'RE',n:'Retroescavadeira',d:'Carregadeira + retro',linha:'amarela',h:['horimetro'],re:AMARELA(RODAS,`Caçamba frontal
+Caçamba da retro
+Patolas (estabilizadores)`)},
+{id:'ES',n:'Escavadeira',d:'Sobre esteira',linha:'amarela',h:['horimetro'],re:AMARELA(ESTEIRAS,`Lança, braço e caçamba`)},
+{id:'PCG',n:'Pá carregadeira',d:'Sobre rodas',linha:'amarela',h:['horimetro'],re:AMARELA(RODAS,`Caçamba`)},
+{id:'MN',n:'Motoniveladora',d:'Lâmina niveladora',linha:'amarela',h:['horimetro'],re:AMARELA(`#Rodado
 Pneus dianteiros|medida:Medida|marca:Marca
-Pneus traseiros (tandem)|medida:Medida|marca:Marca
-Pacotes de parafusos das rodas
-Pneus avulsos (para montar)|qtd:Quantidade|medida:Medida|marca:Marca
-#Implementos
-Lâmina frontal (se houver)
-Lâmina central (lâmina niveladora)
-Bordas cortantes da lâmina
-Círculo e giro da lâmina
-Escarificador / ripper (se houver)
-@hidr_la
-#Motor: níveis e filtros (capô aberto)
-@motor`},
-{id:'TE',n:'Trator de esteira',d:'Lâmina e ripper',linha:'amarela',h:['horimetro'],
-re:`#Dentro da cabine
-@cab_la
-#Teto e lado de fora da cabine (antes de descer)
-@teto_la
-#Volta por fora da máquina
-@ext_la
-#Material rodante
-@esteira
-#Implementos
-Lâmina|modelo:Tipo de lâmina
-Bordas cortantes da lâmina
-Escarificador / ripper (se houver)
-@hidr_la
-#Motor: níveis e filtros (capô aberto)
-@motor`},
-{id:'MC',n:'Minicarregadeira',d:'Skid steer',linha:'amarela',h:['horimetro'],
-re:`#Dentro da cabine
-@cab_la
-#Teto e lado de fora da cabine (antes de descer)
-@teto_la
-#Volta por fora da máquina
-@ext_la
-#Rodado
-@pneus
-Pneus avulsos (para montar)|qtd:Quantidade|medida:Medida|marca:Marca
-#Implemento (frente)
-Caçamba|medida:Largura
-Lâmina / dentes da caçamba
-Engate rápido
-Acessórios que acompanham|qtd:Quais
-@hidr_la
-#Motor: níveis e filtros (capô aberto)
-@motor`}
+Pneus traseiros|medida:Medida|marca:Marca
+Pneus avulsos (para montar)|qtd:Quantidade|medida:Medida|marca:Marca`,`Lâmina
+Escarificador / ripper (se houver)`)},
+{id:'TE',n:'Trator de esteira',d:'Lâmina e ripper',linha:'amarela',h:['horimetro'],re:AMARELA(ESTEIRAS,`Lâmina
+Escarificador / ripper (se houver)`)},
+{id:'MC',n:'Minicarregadeira (antiga)',d:'Não usada',linha:'amarela',oculto:true,h:['horimetro'],re:AMARELA(RODAS,`Caçamba`)}
 ];
-const IMPL=['Grade','Conjunto frontal','Carreta graneleira','Descompactador','Triturador','Mega plaina','Rolo faca','Distribuidor de nutrientes','Outro'];
+const IMPL=['Grade','Guincho / conjunto frontal','Carreta graneleira','Descompactador','Triturador','Mega plaina','Rolo faca','Distribuidor de nutrientes','Outro'];
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1815,11 +1751,11 @@ $('acFotoIn').addEventListener('change',async()=>{const files=[...$('acFotoIn').
 $('nvPainel').onclick=()=>{show('vPainel');renderPainel()};
 
 // ---------- check-lists editáveis ----------
-const PADRAO={};for(const m of MAQ)PADRAO[m.id]={n:m.n,d:m.d,h:(m.h||[]).slice(),modelos:(m.modelos||[]).slice(),linha:m.linha||'verde',RE:JSON.parse(JSON.stringify(m.RE))};
+const PADRAO={};for(const m of MAQ)PADRAO[m.id]={n:m.n,d:m.d,h:(m.h||[]).slice(),modelos:(m.modelos||[]).slice(),linha:m.linha||'verde',oculto:!!m.oculto,RE:JSON.parse(JSON.stringify(m.RE))};
 const CAMPOS=[['horimetro','Horímetro / hora motor'],['trilha','Hora trilha'],['serie','Série (trator)'],['implemento','Tipo de implemento']];
 let ed=null;
 function applyModelos(list){
- for(const id in PADRAO){const m=M[id];Object.assign(m,{n:PADRAO[id].n,d:PADRAO[id].d,h:PADRAO[id].h.slice(),modelos:PADRAO[id].modelos.slice(),linha:PADRAO[id].linha,RE:JSON.parse(JSON.stringify(PADRAO[id].RE)),oculto:false,custom:false})}
+ for(const id in PADRAO){const m=M[id];Object.assign(m,{n:PADRAO[id].n,d:PADRAO[id].d,h:PADRAO[id].h.slice(),modelos:PADRAO[id].modelos.slice(),linha:PADRAO[id].linha,RE:JSON.parse(JSON.stringify(PADRAO[id].RE)),oculto:PADRAO[id].oculto,custom:false})}
  for(const md of list||[]){let m=M[md.id];if(!m){m={id:md.id,re:''};MAQ.push(m);M[md.id]=m}
   m.n=md.nome;m.d=md.descricao||'';m.h=(md.campos||[]).slice();m.modelos=(md.modelos||[]).slice();m.linha=md.linha||(PADRAO[md.id]&&PADRAO[md.id].linha)||'verde';m.RE=(md.secoes||[]).map(s=>({t:s.t,neg:false,i:(s.i||[]).map(x=>({k:x.k,l:x.l,f:x.f&&x.f.length?x.f:null,neg:!!x.neg}))}));m.oculto=!md.ativo;m.custom=true}
  for(const id of['fMaq','mMaq']){const el=$(id),cur=el.value;el.innerHTML='<option value="">Todas as máquinas</option>'+LINHAS.map(([lk,ln])=>'<optgroup label="'+ln+'">'+MAQ.filter(m=>(m.linha||'verde')===lk).map(m=>'<option value="'+esc(m.id)+'">'+esc(m.n)+'</option>').join('')+'</optgroup>').join('');el.value=cur}}
