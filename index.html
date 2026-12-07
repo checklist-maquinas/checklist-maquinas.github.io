@@ -2012,7 +2012,7 @@ $('trpForm').addEventListener('submit',async e=>{e.preventDefault();const lin=id
  try{const r=await api('saveListas',{placas:lin('trpPlacas').map(x=>x.toUpperCase()),transportadoras:lin('trpNomes')});LISTAS=r.listas;fillTransp();renderConta();toast('Transportadoras e placas salvas.')}catch(err){toast(err.message)}});
 
 // ---------- app instalado (fora do Google): service worker ----------
-if(NO_GOOGLE&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if(NO_GOOGLE&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').then(rg=>{try{rg.update()}catch(e){}}).catch(()=>{});{const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;const f=document.getElementById('vForm');if(f&&f.classList.contains('on'))return;rl=true;location.reload()})}}
 
 }
 </script>
