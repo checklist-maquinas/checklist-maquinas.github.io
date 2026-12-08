@@ -1394,7 +1394,7 @@ function renderDet(r){if(!r){$('fDet').innerHTML='';return}
    (a.p&&a.p.length?'<div class="dph">'+a.p.map(id=>'<button type="button" data-big="'+esc(id)+'" data-cap="'+esc(x.l)+'"><img loading="lazy" src="'+blob(id)+'" alt="Foto: '+esc(x.l)+'"></button>').join('')+'</div>':'')+'</div>'}}
  {const ks=new Set(list.map(x=>x.k)),ext=Object.entries(it).filter(([k,a])=>!ks.has(k)&&a&&a.r);if(ext.length){h+='<h3 class="dsec">Perguntas que saíram do check-list</h3>';for(const[k,a]of ext)h+='<div class="ditem"><span>'+esc(a.l||k)+'</span><span class="tag '+(a.r==='N'?'no':a.r==='S'?'ok':'')+'">'+rTxt(a.r,r.tipo)+'</span>'+(a.o?'<span class="x">'+esc(a.o)+'</span>':'')+(a.p&&a.p.length?'<div class="dph">'+a.p.map(id=>'<button type="button" data-big="'+esc(id)+'" data-cap="'+esc(a.l||'')+'"><img loading="lazy" src="'+blob(id)+'" alt="Foto"></button>').join('')+'</div>':'')+'</div>'}}
  if(r.anexos&&r.anexos.length)h+='<h3 class="dsec">Fotos gerais e anexos ('+r.anexos.length+')</h3><div class="axl">'+axHTML(r.anexos,false)+'</div>';
- h+=sigHTML(r);
+ h+=sigHTML(r);setTimeout(()=>carregarAssinaturas(Object.values(r.assinaturas||{})),0);
  if(r.obs)h+='<h3 class="dsec">Observações</h3><p style="white-space:pre-wrap;margin:4px 0">'+esc(r.obs)+'</p>';
  h+='<p class="small muted" id="dBy"></p></div>';$('fDet').innerHTML=h;
  $('dBy').textContent='Registrado por '+(r.autorNome||'—')+(r.atualizadoEm?' · atualizado em '+new Date(r.atualizadoEm).toLocaleString('pt-BR'):'');
@@ -1826,11 +1826,11 @@ function sigLoad(ass){ass=ass||{};sigSize();for(const k in sigSt){const s=sigSt[
  if(s.id){img.src=blob(s.id,800);img.hidden=false;s.cv.hidden=true;s.locked=true}else{img.hidden=true;s.cv.hidden=false;s.locked=false}}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sigclr]');if(!b)return;const s=sigSt[b.dataset.sigclr];s.id='';s.locked=false;s.dirty=false;s.el.querySelector('img').hidden=true;s.cv.hidden=false;sigSize();s.cv.getContext('2d').clearRect(0,0,s.cv.width,s.cv.height)});
 async function sigUpload(){const out={};for(const k in sigSt){const s=sigSt[k];if(s.id){out[k]=s.id;continue}if(!s.dirty)continue;
-  const b=await new Promise(r=>s.cv.toBlob(r,'image/png'));const res=await upFile(b,'image/png','assinatura-'+k+'.png');try{LOCURL[res.id]=URL.createObjectURL(b)}catch(e){}s.id=res.id;out[k]=res.id}return out}
+  const wc=document.createElement('canvas');wc.width=s.cv.width;wc.height=s.cv.height;const wx=wc.getContext('2d');wx.fillStyle='#fff';wx.fillRect(0,0,wc.width,wc.height);wx.drawImage(s.cv,0,0);const b=await new Promise(r=>wc.toBlob(r,'image/png'));const res=await upFile(b,'image/png','assinatura-'+k+'.png');try{LOCURL[res.id]=URL.createObjectURL(b)}catch(e){}s.id=res.id;out[k]=res.id}return out}
 function sigFaltando(){return['vist','resp'].filter(k=>!sigSt[k].id&&!sigSt[k].dirty)}
 sigInit();window.addEventListener('resize',()=>{if($('vForm').classList.contains('on'))for(const k in sigSt)if(!sigSt[k].dirty&&!sigSt[k].id)sigSize()});
 function sigHTML(r){const a=r.assinaturas||{};const ks=Object.keys(SIGS).filter(k=>a[k]);if(!ks.length)return'';
- return '<h3 class="dsec">Assinaturas</h3><div class="sigv">'+ks.map(k=>'<figure><img src="'+blob(a[k],800)+'" alt="Assinatura: '+esc(SIGS[k])+'"><figcaption>'+esc(SIGS[k])+(k==='vist'&&r.vistoriador?' · '+esc(r.vistoriador):k==='resp'&&r.responsavel?' · '+esc(r.responsavel):k==='mot'&&r.motorista?' · '+esc(r.motorista):'')+'</figcaption></figure>').join('')+'</div>'}
+ return '<h3 class="dsec">Assinaturas</h3><div class="sigv">'+ks.map(k=>'<figure><img data-sig="'+esc(a[k])+'" src="'+(LOCURL[a[k]]||'data:image/gif;base64,R0lGODlhAQABAAAAACw=')+'" alt="Assinatura: '+esc(SIGS[k])+'"><figcaption>'+esc(SIGS[k])+(k==='vist'&&r.vistoriador?' · '+esc(r.vistoriador):k==='resp'&&r.responsavel?' · '+esc(r.responsavel):k==='mot'&&r.motorista?' · '+esc(r.motorista):'')+'</figcaption></figure>').join('')+'</div>'}
 
 // ---------- PDF ----------
 async function gerarPdf(r){const b=$('dPdfD');if(b){b.disabled=true;b.textContent='Gerando… (até 1 min)'}
@@ -1842,7 +1842,7 @@ async function gerarPdf(r){const b=$('dPdfD');if(b){b.disabled=true;b.textConten
 function rTxtMap(tipo){return{S:rTxt('S',tipo),N:rTxt('N',tipo),NA:rTxt('NA',tipo)}}
 
 // ---------- PDF rápido: monta a página no próprio celular e abre "Imprimir / Salvar como PDF" ----------
-async function pdfRapido(r){const it=r.itens||{},a=r.assinaturas||{};
+async function pdfRapido(r){const it=r.itens||{},a=r.assinaturas||{};await carregarAssinaturas(Object.values(a));
  const info=[['Tipo',tn(r)],['Máquina',mName(r.maq)+(r.implemento?' – '+r.implemento:'')],['Chassi',r.chassi],['Data',fdate(r.data)],['Status',stTxt(r)],['Cliente',r.cliente],['Loja',r.tipo!=='T'&&r.loja],['Origem',r.origem],['Destino',r.destino],['Série',r.serie],['Modelo',r.modelo],['Nota fiscal',r.nf||r.ov],['Cidade',r.cidade],['Transportadora / placa',r.transporte],['Endereço / fazenda',r.endereco],['Horímetro',r.horimetro&&r.horimetro+' h'],['Hora trilha',r.trilha&&r.trilha+' h'],['Resultado',r.nota!==''&&r.nota!==undefined?fnota(r)+'%':''],['Itens com problema',r.nprob],['Registrado por',r.autorNome]].filter(x=>x[1]!==''&&x[1]!==undefined&&x[1]!==null&&x[1]!==false);
  const ph=(ids,w)=>(ids||[]).map(id=>'<img src="'+blob(id,w||360)+'" alt="">').join('');
  let h='<div class="pv-top"><h1>Agrosul – Check-list de Máquinas</h1><div>'+esc(tn(r))+' · Chassi '+esc(r.chassi)+' · '+esc(fdate(r.data))+'</div></div>';
@@ -1860,7 +1860,7 @@ async function pdfRapido(r){const it=r.itens||{},a=r.assinaturas||{};
  if(axImg.length)h+='<h3>Fotos gerais ('+axImg.length+')</h3><div class="pv-ger">'+axImg.map(x=>'<figure><img src="'+blob(x.id,900)+'" alt=""><figcaption>'+esc(x.nome||'')+'</figcaption></figure>').join('')+'</div>';
  if(axOut.length)h+='<h3>Anexos</h3><p class="pv-sm">'+axOut.map(x=>esc(x.nome||'arquivo')).join(' · ')+'</p>';
  const ks=Object.keys(SIGS).filter(k=>a[k]);
- if(ks.length)h+='<h3>Assinaturas</h3><div class="pv-sig">'+ks.map(k=>'<figure><img src="'+blob(a[k],600)+'" alt=""><figcaption>'+esc(k==='vist'?(r.vistoriador||''):k==='resp'?(r.responsavel||''):(r.motorista||''))+'<br><small>'+esc(SIGS[k])+'</small></figcaption></figure>').join('')+'</div>';
+ if(ks.length)h+='<h3>Assinaturas</h3><div class="pv-sig">'+ks.map(k=>'<figure><img data-sig="'+esc(a[k])+'" src="'+(LOCURL[a[k]]||'data:image/gif;base64,R0lGODlhAQABAAAAACw=')+'" alt=""><figcaption>'+esc(k==='vist'?(r.vistoriador||''):k==='resp'?(r.responsavel||''):(r.motorista||''))+'<br><small>'+esc(SIGS[k])+'</small></figcaption></figure>').join('')+'</div>';
  let v=$('printv');if(!v){v=document.createElement('div');v.id='printv';document.body.appendChild(v)}
  v.innerHTML='<div class="pv-bar"><button type="button" class="btn" id="pvFechar">Fechar</button><span id="pvSt">Carregando fotos…</span><button type="button" class="btn pri" id="pvImp" disabled>Salvar PDF / Imprimir</button></div><div class="pv-doc">'+h+'</div>';
  v.classList.add('on');document.body.classList.add('pv-on');v.scrollTop=0;
@@ -1869,6 +1869,11 @@ async function pdfRapido(r){const it=r.itens||{},a=r.assinaturas||{};
  const imgs=[...v.querySelectorAll('.pv-doc img')];let feitas=0;
  await Promise.race([Promise.all(imgs.map(im=>im.complete?1:new Promise(ok=>{im.addEventListener('load',ok,{once:true});im.addEventListener('error',ok,{once:true})}).then(()=>{feitas++;const st=$('pvSt');if(st)st.textContent='Carregando fotos… '+feitas+'/'+imgs.length}))),new Promise(ok=>setTimeout(ok,25000))]);
  const st=$('pvSt');if(st)st.textContent='Pronto';const b=$('pvImp');if(b)b.disabled=false}
+
+// Assinaturas: busca o arquivo original (fundo branco/transparente certo) e guarda na sessão
+async function carregarAssinaturas(ids){ids=[...new Set(ids.filter(id=>id&&!LOCURL[id]&&!String(id).startsWith('loc_')))];if(!ids.length||!navigator.onLine)return;
+ try{const r=await api('imgData',ids);for(const id in (r&&r.imgs)||{})LOCURL[id]=r.imgs[id]}catch(e){}
+ for(const im of document.querySelectorAll('img[data-sig]')){const id=im.getAttribute('data-sig');if(LOCURL[id]&&im.src!==LOCURL[id])im.src=LOCURL[id]}}
 
 // ---------- offline: fila no aparelho ----------
 const IDB={db:null};
