@@ -286,7 +286,7 @@ body.pv-on{overflow:hidden}
 .pv-t tr,.pv-t td,.pv-doc img{break-inside:avoid;page-break-inside:avoid}.pv-info td{padding:2px 8px 2px 0}.pv-info td:first-child{color:#4b564f;width:40%}
 .pv-sm{font-size:11px;color:#4b564f}.pv-r{font-weight:700;text-align:center;width:52px}.pv-r.ok{color:#1d7a45}.pv-r.no{color:#c62e1e}
 .pv-ph{width:46%}.pv-ph img{display:inline-block;width:48%;height:auto;max-height:200px;object-fit:contain;margin:1px;border-radius:3px;vertical-align:top;background:#f3f5f3}
-.pv-plaq img{max-height:220px;max-width:48%;margin:2px 6px 2px 0;border:1px solid #cfd8d1}
+.pv-plaq img{max-height:220px;max-width:48%;margin:2px 6px 2px 0;border:1px solid #cfd8d1}.pv-ger{display:flex;flex-wrap:wrap;gap:8px}.pv-ger figure{margin:0;width:calc(50% - 4px);break-inside:avoid;page-break-inside:avoid;text-align:center}.pv-ger img{width:100%;height:auto;max-height:340px;object-fit:contain;background:#f3f5f3;border:1px solid #cfd8d1}.pv-ger figcaption{font-size:10px;color:#4b564f;word-break:break-all}
 .pv-sig{display:flex;gap:10px;flex-wrap:wrap}.pv-sig figure{margin:0;flex:1;min-width:160px;text-align:center}.pv-sig img{height:70px;max-width:100%}.pv-sig figcaption{border-top:1px solid #14201a;margin-top:4px;padding-top:2px}
 @media print{body.pv-on>*:not(#printv){display:none!important}#printv.on{position:static;overflow:visible}.pv-bar{display:none!important}.pv-doc{padding:0;max-width:none}@page{margin:10mm}}
 </style>
@@ -1501,7 +1501,7 @@ async function addFiles(files){files=[...files];if(!files.length)return;let ok=0
   try{let b=f,t=guessType(f);
    if(/^image\//.test(t)||/^image\//.test(f.type)){b=await shrink(f);t=OKT[b.type]?b.type:'image/jpeg'}
    if(!OKT[t])throw{code:'unsupported_type'};if(b.size>MAXMB*1048576)throw{code:'too_large'};
-   const res=await upFile(b,t,f.name||'arquivo');form.anexos.push({id:res.id,nome:f.name||'arquivo',tipo:res.tipo||t,size:res.size||b.size});ok++;saveDraft();renderAx()}
+   const res=await upFile(b,t,f.name||'arquivo');try{if(/^image\//.test(t)&&!LOCURL[res.id])LOCURL[res.id]=URL.createObjectURL(b)}catch(e){}form.anexos.push({id:res.id,nome:f.name||'arquivo',tipo:res.tipo||t,size:res.size||b.size});ok++;saveDraft();renderAx()}
   catch(e){const c=e&&e.code;fail.push((f.name||'arquivo')+(c==='too_large'?' (maior que '+MAXMB+' MB)':c==='unsupported_type'?' (formato não aceito)':''))}}
  $('axStatus').textContent='';renderAx();
  if(fail.length)toast((ok?ok+' enviado(s). ':'')+'Não enviado: '+fail.slice(0,3).join(', ')+(fail.length>3?'…':''));else toast(ok+(ok>1?' arquivos anexados.':' arquivo anexado.'))}
@@ -1826,7 +1826,7 @@ function sigLoad(ass){ass=ass||{};sigSize();for(const k in sigSt){const s=sigSt[
  if(s.id){img.src=blob(s.id,800);img.hidden=false;s.cv.hidden=true;s.locked=true}else{img.hidden=true;s.cv.hidden=false;s.locked=false}}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sigclr]');if(!b)return;const s=sigSt[b.dataset.sigclr];s.id='';s.locked=false;s.dirty=false;s.el.querySelector('img').hidden=true;s.cv.hidden=false;sigSize();s.cv.getContext('2d').clearRect(0,0,s.cv.width,s.cv.height)});
 async function sigUpload(){const out={};for(const k in sigSt){const s=sigSt[k];if(s.id){out[k]=s.id;continue}if(!s.dirty)continue;
-  const b=await new Promise(r=>s.cv.toBlob(r,'image/png'));const res=await upFile(b,'image/png','assinatura-'+k+'.png');s.id=res.id;out[k]=res.id}return out}
+  const b=await new Promise(r=>s.cv.toBlob(r,'image/png'));const res=await upFile(b,'image/png','assinatura-'+k+'.png');try{LOCURL[res.id]=URL.createObjectURL(b)}catch(e){}s.id=res.id;out[k]=res.id}return out}
 function sigFaltando(){return['vist','resp'].filter(k=>!sigSt[k].id&&!sigSt[k].dirty)}
 sigInit();window.addEventListener('resize',()=>{if($('vForm').classList.contains('on'))for(const k in sigSt)if(!sigSt[k].dirty&&!sigSt[k].id)sigSize()});
 function sigHTML(r){const a=r.assinaturas||{};const ks=Object.keys(SIGS).filter(k=>a[k]);if(!ks.length)return'';
@@ -1856,6 +1856,9 @@ async function pdfRapido(r){const it=r.itens||{},a=r.assinaturas||{};
  const ext=Object.keys(it).filter(k=>!usadas[k]&&it[k]&&it[k].r);
  if(ext.length)h+='<h3>Outras perguntas</h3><table class="pv-t">'+ext.map(k=>'<tr><td>'+esc(it[k].l||k)+'</td><td class="pv-r">'+esc(rTxt(it[k].r,r.tipo))+'</td><td class="pv-ph">'+ph(it[k].p)+'</td></tr>').join('')+'</table>';
  if(r.obs)h+='<h3>Observações gerais</h3><p style="white-space:pre-wrap">'+esc(r.obs)+'</p>';
+ const ax=r.anexos||[],axImg=ax.filter(x=>/^image\//.test(x.tipo||'')),axOut=ax.filter(x=>!/^image\//.test(x.tipo||''));
+ if(axImg.length)h+='<h3>Fotos gerais ('+axImg.length+')</h3><div class="pv-ger">'+axImg.map(x=>'<figure><img src="'+blob(x.id,900)+'" alt=""><figcaption>'+esc(x.nome||'')+'</figcaption></figure>').join('')+'</div>';
+ if(axOut.length)h+='<h3>Anexos</h3><p class="pv-sm">'+axOut.map(x=>esc(x.nome||'arquivo')).join(' · ')+'</p>';
  const ks=Object.keys(SIGS).filter(k=>a[k]);
  if(ks.length)h+='<h3>Assinaturas</h3><div class="pv-sig">'+ks.map(k=>'<figure><img src="'+blob(a[k],600)+'" alt=""><figcaption>'+esc(k==='vist'?(r.vistoriador||''):k==='resp'?(r.responsavel||''):(r.motorista||''))+'<br><small>'+esc(SIGS[k])+'</small></figcaption></figure>').join('')+'</div>';
  let v=$('printv');if(!v){v=document.createElement('div');v.id='printv';document.body.appendChild(v)}
