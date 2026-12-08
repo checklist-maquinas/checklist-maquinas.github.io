@@ -15,6 +15,12 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open(CACHE).then(async c => {
       const hit = await c.match(req, { ignoreSearch: url.origin === location.origin });
       const net = fetch(url.origin === location.origin ? new Request(req.url, { cache: 'no-cache' }) : req).then(r => { if (r && (r.ok || r.type === 'opaque')) c.put(req, r.clone()); return r; }).catch(() => null);
+      // Página do app: com internet, busca sempre a versão nova (espera até 4 s); sem internet, abre a guardada
+      if (hit && (req.mode === 'navigate' || /\/(index\.html)?$/.test(url.pathname)) && url.origin === location.origin) {
+        const r = await Promise.race([net, new Promise(ok => setTimeout(() => ok(null), 4000))]);
+        if (r && r.ok) return r;
+        e.waitUntil(net); return hit;
+      }
       if (hit) { e.waitUntil(net); return hit; }
       const r = await net;
       if (r) return r;
