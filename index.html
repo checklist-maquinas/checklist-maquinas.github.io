@@ -289,6 +289,31 @@ body.pv-on{overflow:hidden}
 .pv-plaq img{max-height:220px;max-width:48%;margin:2px 6px 2px 0;border:1px solid #cfd8d1}.pv-ger{display:flex;flex-wrap:wrap;gap:8px}.pv-ger figure{margin:0;width:calc(50% - 4px);break-inside:avoid;page-break-inside:avoid;text-align:center}.pv-ger img{width:100%;height:auto;max-height:340px;object-fit:contain;background:#f3f5f3;border:1px solid #cfd8d1}.pv-ger figcaption{font-size:10px;color:#4b564f;word-break:break-all}
 .pv-sig{display:flex;gap:10px;flex-wrap:wrap}.pv-sig figure{margin:0;flex:1;min-width:160px;text-align:center}.pv-sig img{height:70px;max-width:100%}.pv-sig figcaption{border-top:1px solid #14201a;margin-top:4px;padding-top:2px}
 @media print{body.pv-on>*:not(#printv){display:none!important}#printv.on{position:static;overflow:visible}.pv-bar{display:none!important}.pv-doc{padding:0;max-width:none}@page{margin:10mm}}
+.pkick{margin:0;color:var(--mut);font-size:14px;font-weight:600;letter-spacing:.02em}
+#pLojaN{color:var(--or);font-size:.6em;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.tile{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:10px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;font:inherit;color:inherit;transition:transform .1s}
+.tile:active{transform:scale(.98)}
+.tile .ti{grid-row:1/4;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:800;color:#fff;background:var(--g)}
+.tile .tn{font-size:30px;font-weight:800;line-height:1}.tile .tl{font-weight:700;font-size:14px}.tile .ts{font-size:12px;color:var(--mut)}
+.t-E .ti{background:var(--or)}.t-TR .ti{background:#2f6fa8}.t-AC .ti{background:#6b7a71}.tile.alert{border-color:#c62e1e}.tile.alert .ti{background:#c62e1e}.tile.alert .ts{color:#c62e1e;font-weight:700}
+.pg2{display:grid;grid-template-columns:3fr 2fr;gap:14px;margin-bottom:14px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}.sh h3{font-size:18px;margin:0}
+.atr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 2px;font:inherit;color:inherit;cursor:pointer}
+.atr:first-child{border-top:0}.atr .go{margin-left:auto;font-size:22px;color:var(--mut)}
+.ad{flex:none;width:10px;height:10px;border-radius:50%}.ad.bad{background:#c62e1e}.ad.mid{background:#d98a1c}.ad.info{background:#2f6fa8}
+.allok{text-align:center;padding:18px 6px}.allok span{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#e3f2e8;color:#1d7a45;font-size:24px;font-weight:800;margin-bottom:6px}
+.cbig{display:flex;align-items:center;gap:14px;margin:4px 0 12px}.cbig b{flex:none;font-size:44px;line-height:1;color:var(--g);letter-spacing:-.02em}.cbig>span{min-width:0}#vMov .grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}#vMov .grid .wide{grid-column:1/-1}@media(max-width:700px){#vMov .grid{grid-template-columns:1fr 1fr}}
+.seg{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line)}.seg i{display:block}
+.segl{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:10px}.segl button{display:flex;align-items:center;gap:6px;background:none;border:0;padding:4px 0;font:inherit;font-size:13px;color:inherit;cursor:pointer;text-align:left}.segl i{width:10px;height:10px;border-radius:3px}.segl b{margin-left:auto}
+.vlist{display:flex;flex-direction:column;gap:8px}
+.vrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;color:inherit;cursor:pointer}
+.vrow:hover{border-color:var(--g)}
+.vt{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:var(--g)}.vt.tE,.vt.tT{background:var(--or)}.vt.tM{background:#6b7a71}
+.vm{flex:1;min-width:0}.vr{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:96px}
+.cf{display:inline-block;width:70px;height:6px;border-radius:3px;background:var(--line);overflow:hidden;vertical-align:middle}.cf i{display:block;height:100%}
+.cf.ok i{background:#1d7a45}.cf.mid i{background:#d98a1c}.cf.bad i{background:#c62e1e}.cf.none{background:none;width:auto}.cfn{font-size:13px;margin-left:6px}
+@media(max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.pg2{grid-template-columns:1fr}.tile .tn{font-size:26px}.vrow{flex-wrap:wrap}.vr{flex-direction:row;align-items:center;min-width:0;width:100%;justify-content:space-between;padding-left:48px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -300,10 +325,10 @@ body.pv-on{overflow:hidden}
   <button id="nvConta" class="acct" type="button">Conta</button>
   <nav class="nav" id="sideNav">
     <button id="nvFila" class="fila" type="button" hidden>Pendentes de envio <b id="filaN">0</b></button>
-    <button id="nvPainel" class="on" type="button">Painel</button>
+    <button id="nvPainel" class="on" type="button">Início</button>
     <button id="nvBusca" type="button">Chassi</button>
-    <button id="nvMov" type="button">Aplicados</button>
-    <button id="nvAcoes" type="button">Ações</button>
+    <button id="nvMov" type="button">Vistorias</button>
+    <button id="nvAcoes" type="button">Pendências</button>
     <button id="nvNova" class="new" type="button">+ Nova vistoria</button>
   </nav>
 </header>
@@ -405,31 +430,31 @@ body.pv-on{overflow:hidden}
 
   <section id="vPainel" class="view">
     <div class="phead">
-      <div><h1 class="ptitle">Dashboard</h1><p class="muted" id="pHello" style="margin:2px 0 0"></p></div>
+      <div><p class="pkick" id="pHello"></p><h1 class="ptitle">Pátio <span id="pLojaN"></span></h1></div>
       <div class="row">
         <select id="pLoja" class="sel" aria-label="Loja"></select>
         <select id="pPer" class="sel" aria-label="Período"><option value="30">Últimos 30 dias</option><option value="mes">Este mês</option><option value="90">Últimos 90 dias</option><option value="ano">Este ano</option><option value="">Tudo</option></select>
+        <button class="btn" type="button" id="pRef" aria-label="Atualizar dados">↻ Atualizar</button>
       </div>
     </div>
     <div class="plate pq"><label for="pQ">BUSCAR PELO CHASSI</label><input id="pQ" type="search" autocomplete="off" placeholder="Digite o chassi…" spellcheck="false"></div>
     <div id="pFila"></div>
     <div id="pInbox"></div>
-    <div class="pgrid">
-      <div class="card pcard"><div class="pch"><span class="pic ok">✓</span><div><h3>Checklists</h3><small id="pUpd1" class="muted"></small></div><button class="ref" type="button" id="pRef" aria-label="Atualizar">↻</button></div><div id="pChk"></div></div>
-      <div class="card pcard"><div class="pch"><span class="pic warn">!</span><div><h3>Planos de Ação</h3><small id="pUpd2" class="muted"></small></div></div><div id="pAco"></div></div>
+    <div class="tiles" id="pTiles"></div>
+    <div class="pg2">
+      <div class="card att"><div class="sh"><h3>Precisa de atenção</h3><small id="pUpd1" class="muted"></small></div><div id="pAtt"></div></div>
+      <div class="card"><div class="sh"><h3>Conformidade</h3></div><div id="pConf"></div></div>
     </div>
-    <div class="kpis pk" id="pKpi"></div>
-    <h2 class="wtitle">Widgets</h2>
     <div class="wgrid">
-      <div class="card"><h3 class="wh">Checklists aplicados por semana</h3><div id="wSem"></div></div>
-      <div class="card"><h3 class="wh">Resultado médio por loja</h3><div id="wLoja"></div></div>
-      <div class="card"><h3 class="wh">Itens que mais geram pendência</h3><div id="wItens"></div></div>
-      <div class="card"><h3 class="wh">Ranking de usuários aplicadores</h3><div id="wRank"></div></div>
+      <div class="card"><h3 class="wh">Movimento nas últimas 8 semanas</h3><div id="wSem"></div></div>
+      <div class="card"><h3 class="wh">Conformidade por loja</h3><div id="wLoja"></div></div>
+      <div class="card"><h3 class="wh">Itens que mais dão problema</h3><div id="wItens"></div></div>
+      <div class="card"><h3 class="wh">Quem mais vistoriou</h3><div id="wRank"></div></div>
     </div>
   </section>
 
   <section id="vAcoes" class="view">
-    <h2 style="font-size:34px;margin:4px 0 6px">Planos de ação</h2>
+    <h2 style="font-size:34px;margin:4px 0 6px">Pendências</h2>
     <p class="muted" style="margin:0 0 12px">Cada item com problema numa vistoria vira uma ação para a loja onde a máquina está.</p>
     <div class="card">
       <div class="grid">
@@ -463,7 +488,7 @@ body.pv-on{overflow:hidden}
   </section>
 
   <section id="vMov" class="view">
-    <h2 style="font-size:34px;margin:4px 0 6px">Checklists aplicados</h2>
+    <h2 style="font-size:34px;margin:4px 0 6px">Vistorias</h2>
     <p class="muted" style="margin:0 0 14px">Recebimentos, entregas, transferências e montagens, do mais recente para o mais antigo.</p>
     <div class="card">
       <div class="grid">
@@ -480,7 +505,7 @@ body.pv-on{overflow:hidden}
     </div>
     <div class="kpis" id="mKpi"></div>
     <div class="bar"><h2 id="mTitle">Registros</h2><button id="mCsv" class="btn" type="button">Exportar CSV</button></div>
-    <div class="card" style="padding:0 16px"><table class="mtab stack"><thead><tr><th>Status</th><th>Unidade</th><th>Checklist</th><th>Data</th><th>Usuário</th><th class="num">Resultado</th></tr></thead><tbody id="mBody"></tbody></table></div>
+    <div class="vlist" id="mBody"></div>
   </section>
 
   <section id="vForm" class="view">
@@ -1382,7 +1407,7 @@ function openFicha(ch,id,keep){curCh=ch;const g0=groups().find(x=>x.ch===ch);if(
  renderDet(g.rs.find(r=>r.id===curId));show('vFicha',keep)}
 function renderDet(r){if(!r){$('fDet').innerHTML='';return}
  const it=r.itens||{},list=itemsFor(r.maq,r.tipo),resp=list.filter(x=>it[x.k]&&it[x.k].r).length,n=nNo(r);
- const info=[['Máquina',mName(r.maq)+(r.implemento?' – '+r.implemento:'')],['Tipo',tn(r)],['Data',fdate(r.data)],['Cliente',r.cliente],['Loja',r.tipo!=='T'&&r.loja],['Origem',r.origem],['Destino',r.destino],['Transportadora / placa',r.transporte],['Nota fiscal',r.nf||r.ov],['Cidade',r.cidade],['Resultado',r.nota!==''&&r.nota!==undefined?fnota(r)+'%':''],['Motivo',r.motivo],['Endereço',r.endereco],['Série',r.serie],['Modelo',r.modelo],['Horímetro / hora motor',r.horimetro&&r.horimetro+' h'],['Hora trilha',r.trilha&&r.trilha+' h'],['Vistoriador',r.vistoriador],['Entregou / recebeu',r.responsavel],['Motorista',r.motorista]].filter(x=>x[1]);
+ const info=[['Máquina',mName(r.maq)+(r.implemento?' – '+r.implemento:'')],['Tipo',tn(r)],['Data',fdate(r.data)],['Cliente',r.cliente],['Loja',r.tipo!=='T'&&r.loja],['Origem',r.origem],['Destino',r.destino],['Transportadora / placa',r.transporte],['Nota fiscal',r.nf||r.ov],['Cidade',r.cidade],['Conformidade',r.nota!==''&&r.nota!==undefined?fnota(r)+'%':''],['Motivo',r.motivo],['Endereço',r.endereco],['Série',r.serie],['Modelo',r.modelo],['Horímetro / hora motor',r.horimetro&&r.horimetro+' h'],['Hora trilha',r.trilha&&r.trilha+' h'],['Vistoriador',r.vistoriador],['Entregou / recebeu',r.responsavel],['Motorista',r.motorista]].filter(x=>x[1]);
  let h='<div class="card sec"><div class="row" style="justify-content:space-between"><h3 style="font-size:24px">'+tn(r)+' de '+esc(fdate(r.data))+'</h3><div class="row">'+
   (canEditRec(r)?'<button class="btn" type="button" id="dEdit">Editar</button>':'')+'<button class="btn pri" type="button" id="dPdf">Gerar PDF</button><button class="btn" type="button" id="dPdfD">PDF no Drive</button><button class="btn" type="button" id="dCopy">Copiar resumo</button><a class="btn" id="dWa" target="_blank" rel="noopener">WhatsApp</a>'+(isAdmin?'<button class="btn dang" type="button" id="dDel">Excluir</button>':'')+'</div></div>'+
   anaHTML(r)+'<dl>'+info.map(x=>'<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>').join('')+'</dl>'+
@@ -1600,17 +1625,19 @@ function renderMov(){if(!$('vMov').classList.contains('on'))return;const base=mo
  const c={R:0,E:0,T:0,M:0};for(const r of base)c[r.tipo]=(c[r.tipo]||0)+1;c.E+=c.T;
  $('mKpi').innerHTML=['','R','E'].map(t=>'<button type="button" class="kpi'+(mTipo===t?' on':'')+'" data-tp="'+t+'"><b>'+(t?c[t]:base.length)+'</b><span>'+(t?{R:'Recebimentos',E:'Entregas'}[t]:'Total')+'</span></button>').join('');
  $('mTitle').textContent=rows.length+(rows.length===1?' registro':' registros');$('mCsv').disabled=!rows.length;
- if(!loaded){$('mBody').innerHTML='<tr><td colspan="6" class="empty">Carregando…</td></tr>';return}
- if(!rows.length){$('mBody').innerHTML='<tr><td colspan="6" class="empty">Nenhuma movimentação neste filtro.</td></tr>';return}
- $('mBody').innerHTML=rows.slice(0,500).map(r=>'<tr data-ch="'+esc(r.chassi)+'" data-id="'+esc(r.id)+'"><td>'+stTag(r)+'</td><td class="uni"><b class="chc">'+esc(r.chassi)+'</b>'+esc([' / '+mName(r.maq),(r.nf||r.ov)&&'NF: '+(r.nf||r.ov),r.cidade&&'Cidade: '+r.cidade,r.transporte&&'Transportadora: '+r.transporte].filter(Boolean).join(' / '))+'<br><span class="small muted">'+esc(detalhe(r))+'</span></td><td><span class="tag t'+r.tipo+'">'+tn(r)+'</span></td><td class="nw">'+esc(fdate(r.data))+'</td><td>'+esc(r.autorNome||r.vistoriador||'')+'</td><td class="num"><b>'+fnota(r)+'</b></td></tr>').join('')+(rows.length>500?'<tr><td colspan="6" class="muted small">Mostrando 500 de '+rows.length+'. Use os filtros ou exporte o CSV.</td></tr>':'')}
+ if(!loaded){$('mBody').innerHTML='<div class="empty card">Carregando…</div>';return}
+ if(!rows.length){$('mBody').innerHTML='<div class="empty card">Nenhuma vistoria neste filtro.</div>';return}
+ $('mBody').innerHTML=rows.slice(0,500).map(vRow).join('')+(rows.length>500?'<p class="muted small">Mostrando 500 de '+rows.length+'. Use os filtros ou exporte o CSV.</p>':'')}
+function confBar(r){const n=Number(r.nota);if(r.nota===''||r.nota===undefined||r.nota===null||isNaN(n))return'<span class="cf none">—</span>';const c=n>=100?'ok':n>=80?'mid':'bad';return'<span class="cf '+c+'"><i style="width:'+Math.max(4,Math.min(100,n))+'%"></i></span><b class="cfn">'+n.toFixed(0)+'%</b>'}
+function vRow(r){return '<button type="button" class="vrow" data-ch="'+esc(r.chassi)+'" data-id="'+esc(r.id)+'"><span class="vt t'+r.tipo+'">'+(r.tipo==='R'?'↓':r.tipo==='M'?'⚙':'↑')+'</span><span class="vm"><b class="chc">'+esc(r.chassi)+'</b> <span class="muted">· '+esc(mName(r.maq))+'</span><br><span class="small">'+esc(tn(r))+' · '+esc(fdate(r.data))+'</span><br><span class="small muted">'+esc([detalhe(r),(r.nf||r.ov)&&'NF '+(r.nf||r.ov),r.autorNome||r.vistoriador].filter(Boolean).join(' · '))+'</span></span><span class="vr">'+confBar(r)+'<span class="tags">'+stTag(r)+'</span></span></button>'}
 $('mKpi').addEventListener('click',e=>{const b=e.target.closest('[data-tp]');if(b){mTipo=b.dataset.tp;renderMov()}});
-$('mBody').addEventListener('click',e=>{const tr=e.target.closest('tr[data-ch]');if(tr){fichaBack='mov';openFicha(tr.dataset.ch,tr.dataset.id)}});
+$('mBody').addEventListener('click',e=>{const tr=e.target.closest('[data-ch]');if(tr){fichaBack='mov';openFicha(tr.dataset.ch,tr.dataset.id)}});
 $('mPer').addEventListener('click',e=>{const b=e.target.closest('[data-per]');if(b)setPer(b.dataset.per)});
 for(const id of['mDe','mAte']){$(id).addEventListener('change',()=>{for(const b of $('mPer').children)b.classList.remove('on');renderMov()})}
 for(const id of['mLoja','mMaq','mSt'])$(id).addEventListener('change',renderMov);$('mQ').addEventListener('input',renderMov);
 $('mCsv').onclick=async()=>{const base=movRows(),rows=mTipo?base.filter(r=>r.tipo===mTipo||(mTipo==='E'&&r.tipo==='T')):base;
  const q2=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
- const cols=['Status','Data','Checklist','Chassi','Máquina','Implemento','Modelo','Nota fiscal','Cidade','Cliente','Loja','Origem','Destino','Transportadora/placa','Motivo','Horímetro','Usuário','Vistoriador','Motorista','Quem entregou/recebeu','Resultado (%)','Pendências','Itens com problema','Fotos','Anexos','Observações'];
+ const cols=['Status','Data','Tipo de vistoria','Chassi','Máquina','Implemento','Modelo','Nota fiscal','Cidade','Cliente','Loja','Origem','Destino','Transportadora/placa','Motivo','Horímetro','Usuário','Vistoriador','Motorista','Quem entregou/recebeu','Resultado (%)','Pendências','Itens com problema','Fotos','Anexos','Observações'];
  const data=[cols.map(q2).join(';')].concat(rows.map(r=>[stTxt(r),fdate(r.data),tn(r),r.chassi,mName(r.maq),r.implemento,r.modelo,r.nf||r.ov,r.cidade,r.cliente,r.tipo==='T'?'':r.loja,r.origem,r.destino,r.transporte,r.motivo,r.horimetro,r.autorNome,r.vistoriador,r.motorista,r.responsavel,fnota(r),nNo(r),r.probs,nFotos(r),nAx(r),r.obs].map(q2).join(';'))).join('\r\n');
  baixarCsv(data,'checklists-aplicados-'+today()+'.csv')};
 
@@ -1668,21 +1695,32 @@ function renderPainel(){if(!$('vPainel').classList.contains('on')||!me)return;
  $('pHello').textContent='Olá, '+me.nome.split(' ')[0]+(me.loja?' · loja '+me.loja:'')+' · '+({admin:'Administrador',gestor:'Gestor',vistoriador:'Vistoriador'}[me.papel]||'');
  const inL=r=>!lj||lojaDe(r).some(x=>sameL(x,lj)),inP=r=>(!de||(r.data||'')>=de)&&(!ate||(r.data||'')<=ate);
  const regs=all.filter(r=>inL(r)&&inP(r)),acs=ACOES.filter(a=>!lj||sameL(a.loja,lj));
- const agora=new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});$('pUpd1').textContent=$('pUpd2').textContent='Última atualização: '+agora;
+ const agora=new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});$('pUpd1').textContent='atualizado '+agora;$('pLojaN').textContent=lj?'· '+lj:'';
  // chegando
  const chg=all.filter(r=>r.tipo==='T'&&r.transfStatus==='transito'&&(!lj||sameL(r.destino,lj))).sort((a,b)=>(b.data||'').localeCompare(a.data||''));
  const env=lj?all.filter(r=>r.tipo==='T'&&r.transfStatus==='transito'&&sameL(r.origem,lj)):[];
- $('pInbox').innerHTML=chg.length||env.length?'<div class="card inbox"><h3>'+(lj?'Chegando na loja '+esc(lj):'Máquinas em trânsito')+' <span class="cnt">'+chg.length+'</span></h3>'+(chg.length?chg.map(T=>{const n=Number(T.nprob)||0,ok=Number(T.nok)||0,pode=isAdmin||!me.loja||sameL(me.loja,T.destino);
+  $('pInbox').innerHTML=chg.length||env.length?'<div class="card inbox"><h3>'+(lj?'Chegando na loja '+esc(lj):'Máquinas em trânsito')+' <span class="cnt">'+chg.length+'</span></h3>'+(chg.length?chg.map(T=>{const n=Number(T.nprob)||0,ok=Number(T.nok)||0,pode=isAdmin||!me.loja||sameL(me.loja,T.destino);
    return '<div class="ibr"><div><b class="chc">'+esc(T.chassi)+'</b> · '+esc(mName(T.maq))+'<br><span class="small muted">De '+esc(T.origem)+(lj?'':' para '+esc(T.destino))+' · saiu em '+esc(fdate(T.data))+(T.transporte?' · '+esc(T.transporte):'')+'</span><br><span class="small"><b class="'+(n?'cno':'cok')+'">'+n+' pendência'+(n===1?'':'s')+'</b> · <b class="cok">'+ok+' OK</b>'+(T.probs?' — '+esc(T.probs.slice(0,140))+(T.probs.length>140?'…':''):'')+'</span></div><div class="row"><button class="btn" type="button" data-ver="'+esc(T.chassi)+'">Ver</button>'+(pode?'<button class="btn or" type="button" data-rec="'+esc(T.id)+'">Receber</button>':'')+'</div></div>'}).join(''):'<p class="muted small">Nenhuma máquina chegando.</p>')+
    (env.length?'<p class="small muted" style="margin:10px 0 0">Enviadas por '+esc(lj)+' e ainda não recebidas: '+env.map(T=>'<b>'+esc(T.chassi)+'</b> → '+esc(T.destino)).join(', ')+'</p>':'')+'</div>':'';
- // cards
- const cs={analise:0,reaberto:0,reprovado:0,aprovado:0};for(const r of regs)cs[r.status||'analise']=(cs[r.status||'analise']||0)+1;
- $('pChk').innerHTML=[['analise','Em análise'],['reaberto','Reabertos'],['reprovado','Reprovados'],['aprovado','Aprovados']].map(([k,l])=>'<button type="button" class="pr" data-pst="'+k+'"><span>'+l+'</span><b class="d '+ST[k][1]+'">'+cs[k]+'</b></button>').join('');
- const ca={atrasada:acs.filter(acLate).length,aguardando:acs.filter(a=>a.status==='aguardando').length,analise:acs.filter(a=>a.status==='analise').length,concluida:acs.filter(a=>a.status==='concluida'&&(!de||(a.concluidoEm||'').slice(0,10)>=de)).length};
- $('pAco').innerHTML=[['atrasada','Atrasados','sno'],['aguardando','Aguardando solução','sre'],['analise','Solução em análise','san'],['concluida','Concluídos no período','sok']].map(([k,l,c])=>'<button type="button" class="pr" data-pas="'+k+'"><span>'+l+'</span><b class="d '+c+'">'+ca[k]+'</b></button>').join('');
- // KPIs
- const notas=regs.map(r=>Number(r.nota)).filter(n=>!isNaN(n)&&regs.length),okN=regs.filter(r=>r.nota!==''&&r.nota!==undefined),med=okN.length?okN.reduce((s,r)=>s+Number(r.nota),0)/okN.length:null;
- $('pKpi').innerHTML=[[regs.length,'Checklists aplicados'],[med===null?'—':med.toFixed(1).replace('.',',')+'%','Resultado médio'],[regs.reduce((s,r)=>s+(Number(r.nprob)||0),0),'Itens com problema'],[acs.filter(a=>a.status!=='concluida').length,'Ações abertas'],[all.filter(r=>r.tipo==='T'&&r.transfStatus==='transito'&&(!lj||lojaDe(r).some(x=>sameL(x,lj)))).length,'Em trânsito']].map(([v,l])=>'<div class="kpi"><b>'+v+'</b><span>'+l+'</span></div>').join('');
+ // blocos do pátio
+ const nR=regs.filter(r=>r.tipo==='R').length,nE=regs.filter(r=>r.tipo==='E'||r.tipo==='T').length,nTr=all.filter(r=>r.tipo==='T'&&r.transfStatus==='transito'&&(!lj||sameL(r.destino,lj)||sameL(r.origem,lj))).length;
+ const abertas=acs.filter(a=>a.status!=='concluida'),atr=abertas.filter(acLate).length;
+ $('pTiles').innerHTML=[['R','↓','Recebidas',nR,'no período'],['E','↑','Entregues',nE,'no período'],['TR','⇄','Em trânsito',nTr,'agora'],['AC','!','Pendências abertas',abertas.length,atr?atr+' atrasada'+(atr>1?'s':''):'nenhuma atrasada']]
+  .map(([k,ic,l,n,sub])=>'<button type="button" class="tile t-'+k+(k==='AC'&&atr?' alert':'')+'" data-tile="'+k+'"><span class="ti">'+ic+'</span><span class="tn">'+n+'</span><span class="tl">'+l+'</span><span class="ts">'+esc(sub)+'</span></button>').join('');
+ // precisa de atenção
+ const att=[];
+ for(const a of abertas.filter(acLate).sort((a,b)=>(a.prazo||'').localeCompare(b.prazo||'')))att.push({o:0,h:'<button type="button" class="atr" data-acao="'+esc(a.id)+'"><span class="ad bad"></span><span><b>Pendência #'+esc(a.numero)+' atrasada</b><br><span class="small muted">'+esc([a.itemTexto,a.chassi,a.loja,'prazo '+fdate(a.prazo)].filter(Boolean).join(' · '))+'</span></span><span class="go">›</span></button>'});
+ for(const r of all.filter(r=>(r.status==='reaberto'||r.status==='reprovado')&&r.autorKey===me.key))att.push({o:1,h:'<button type="button" class="atr" data-ver="'+esc(r.chassi)+'" data-vid="'+esc(r.id)+'"><span class="ad mid"></span><span><b>Corrigir vistoria '+(r.status==='reprovado'?'reprovada':'reaberta')+'</b><br><span class="small muted">'+esc([r.chassi,mName(r.maq),fdate(r.data)].join(' · '))+'</span></span><span class="go">›</span></button>'});
+ for(const r of regs.filter(r=>(r.status||'analise')==='analise'&&!(r.tipo==='T'&&r.transfStatus==='transito')&&isGestorL(r.loja)).sort((a,b)=>(a.data||'').localeCompare(b.data||'')))att.push({o:2,h:'<button type="button" class="atr" data-ver="'+esc(r.chassi)+'" data-vid="'+esc(r.id)+'"><span class="ad info"></span><span><b>Analisar vistoria</b><br><span class="small muted">'+esc([r.chassi,mName(r.maq),tn(r),fdate(r.data)].join(' · '))+'</span></span><span class="go">›</span></button>'});
+ att.sort((a,b)=>a.o-b.o);
+ $('pAtt').innerHTML=att.length?att.slice(0,7).map(x=>x.h).join('')+(att.length>7?'<p class="small muted" style="margin:8px 0 0">e mais '+(att.length-7)+' itens.</p>':''):'<div class="allok"><span>✓</span><b>Tudo em dia</b><br><span class="small muted">Nenhuma pendência atrasada nem vistoria esperando por você.</span></div>';
+ // conformidade
+ const okN=regs.filter(r=>r.nota!==''&&r.nota!==undefined&&r.nota!==null&&!isNaN(Number(r.nota))),med=okN.length?okN.reduce((s,r)=>s+Number(r.nota),0)/okN.length:null,lim=okN.filter(r=>Number(r.nota)>=100).length;
+ const cs={analise:0,aprovado:0,reaberto:0,reprovado:0};for(const r of regs)cs[r.status||'analise']=(cs[r.status||'analise']||0)+1;const tot=Math.max(1,regs.length);
+ const SEG=[['aprovado','Aprovadas','#1d7a45'],['analise','Em análise','#2f6fa8'],['reaberto','Reabertas','#d98a1c'],['reprovado','Reprovadas','#c62e1e']];
+ $('pConf').innerHTML='<div class="cbig"><b>'+(med===null?'—':med.toFixed(0)+'%')+'</b><span>média de conformidade<br><span class="small muted">'+lim+' de '+okN.length+' vistorias sem nenhum problema</span></span></div>'+
+  '<div class="seg">'+SEG.map(([k,,c])=>cs[k]?'<i style="flex:'+cs[k]/tot+';background:'+c+'"></i>':'').join('')+'</div>'+
+  '<div class="segl">'+SEG.map(([k,l,c])=>'<button type="button" data-pst="'+k+'"><i style="background:'+c+'"></i>'+l+' <b>'+cs[k]+'</b></button>').join('')+'</div>';
  // semanas
  const wk=[];const d0=new Date();d0.setHours(0,0,0,0);d0.setDate(d0.getDate()-((d0.getDay()+6)%7));for(let i=7;i>=0;i--){const s=new Date(d0);s.setDate(s.getDate()-i*7);const e=new Date(s);e.setDate(e.getDate()+6);const f=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');wk.push({de:f(s),ate:f(e),l:String(s.getDate()).padStart(2,'0')+'/'+String(s.getMonth()+1).padStart(2,'0'),c:{R:0,E:0,T:0,M:0}})}
  for(const r of all)if(inL(r))for(const w of wk)if(r.data>=w.de&&r.data<=w.ate){const k=r.tipo==='T'?'E':r.tipo==='M'?'R':r.tipo;w.c[k]=(w.c[k]||0)+1}
@@ -1695,12 +1733,16 @@ function renderPainel(){if(!$('vPainel').classList.contains('on')||!me)return;
  const byU={};for(const r of regs){const u=r.autorNome||'—';byU[u]=byU[u]||{n:0,s:0,c:0};byU[u].n++;if(r.nota!==''&&r.nota!==undefined){byU[u].s+=Number(r.nota);byU[u].c++}}
  $('wRank').innerHTML=hbars(Object.entries(byU).map(([l,o])=>({l,v:o.n,m:o.c?o.s/o.c:null,c:'#2f6fa8'})).sort((a,b)=>b.v-a.v).slice(0,10),r=>r.v+(r.m!==null?' <small>· '+r.m.toFixed(0)+'%</small>':''))}
 $('pLoja').addEventListener('change',renderPainel);$('pPer').addEventListener('change',renderPainel);
-$('pRef').onclick=async()=>{fullBy={};await carregar(true);toast('Painel atualizado.')};
+$('pRef').onclick=async()=>{fullBy={};await carregar(true);toast('Dados atualizados.')};
 $('pQ').addEventListener('keydown',e=>{if(e.key==='Enter'){const v=$('pQ').value;$('q').value=v;$('pQ').value='';const q=norm(v),m=groups().filter(g=>g.ch.includes(q));if(q&&m.length===1){fichaBack='painel';openFicha(m[0].ch)}else{show('vBusca');renderList()}}});
 $('pQ').addEventListener('input',()=>{if(norm($('pQ').value).length>=4){$('q').value=$('pQ').value;$('pQ').value='';show('vBusca');renderList();$('q').focus()}});
 $('pInbox').addEventListener('click',e=>{const v=e.target.closest('[data-ver]');if(v){fichaBack='painel';openFicha(v.dataset.ver);return}const r=e.target.closest('[data-rec]');if(r){const T=all.find(x=>x.id===r.dataset.rec);if(T)openForm({receber:T})}});
-$('pChk').addEventListener('click',e=>{const b=e.target.closest('[data-pst]');if(!b)return;const[de,ate]=perRange($('pPer').value);$('mSt').value=b.dataset.pst;$('mLoja').value=$('pLoja').value;$('mDe').value=de;$('mAte').value=ate;$('mQ').value='';mTipo='';for(const c of $('mPer').children)c.classList.remove('on');show('vMov');renderMov()});
-$('pAco').addEventListener('click',e=>{const b=e.target.closest('[data-pas]');if(!b)return;aStatus=b.dataset.pas;$('aLoja').value=$('pLoja').value;$('aQ').value='';show('vAcoes');renderAcoes()});
+function irVist(o){const[de,ate]=perRange($('pPer').value);$('mSt').value=o.st||'';$('mLoja').value=$('pLoja').value;$('mDe').value=o.semData?'':de;$('mAte').value=o.semData?'':ate;$('mQ').value='';mTipo=o.tp||'';for(const b of $('mPer').children)b.classList.remove('on');fichaBack='painel';show('vMov');renderMov()}
+$('pConf').addEventListener('click',e=>{const b=e.target.closest('[data-pst]');if(b)irVist({st:b.dataset.pst})});
+$('pTiles').addEventListener('click',e=>{const b=e.target.closest('[data-tile]');if(!b)return;const k=b.dataset.tile;
+ if(k==='R'||k==='E')return irVist({tp:k});if(k==='TR')return irVist({st:'transito',semData:true});
+ aStatus='abertas';$('aLoja').value=$('pLoja').value;$('aQ').value='';show('vAcoes');renderAcoes()});
+$('pAtt').addEventListener('click',e=>{const a=e.target.closest('[data-acao]');if(a){openAcao(a.dataset.acao);return}const v=e.target.closest('[data-ver]');if(v){fichaBack='painel';openFicha(v.dataset.ver,v.dataset.vid)}});
 
 // ---------- ações ----------
 function renderAcoes(){if(!$('vAcoes').classList.contains('on'))return;const lj=$('aLoja').value,q=norm($('aQ').value);
@@ -1843,7 +1885,7 @@ function rTxtMap(tipo){return{S:rTxt('S',tipo),N:rTxt('N',tipo),NA:rTxt('NA',tip
 
 // ---------- PDF rápido: monta a página no próprio celular e abre "Imprimir / Salvar como PDF" ----------
 async function pdfRapido(r){const it=r.itens||{},a=r.assinaturas||{};await carregarAssinaturas(Object.values(a));
- const info=[['Tipo',tn(r)],['Máquina',mName(r.maq)+(r.implemento?' – '+r.implemento:'')],['Chassi',r.chassi],['Data',fdate(r.data)],['Status',stTxt(r)],['Cliente',r.cliente],['Loja',r.tipo!=='T'&&r.loja],['Origem',r.origem],['Destino',r.destino],['Série',r.serie],['Modelo',r.modelo],['Nota fiscal',r.nf||r.ov],['Cidade',r.cidade],['Transportadora / placa',r.transporte],['Endereço / fazenda',r.endereco],['Horímetro',r.horimetro&&r.horimetro+' h'],['Hora trilha',r.trilha&&r.trilha+' h'],['Resultado',r.nota!==''&&r.nota!==undefined?fnota(r)+'%':''],['Itens com problema',r.nprob],['Registrado por',r.autorNome]].filter(x=>x[1]!==''&&x[1]!==undefined&&x[1]!==null&&x[1]!==false);
+ const info=[['Tipo',tn(r)],['Máquina',mName(r.maq)+(r.implemento?' – '+r.implemento:'')],['Chassi',r.chassi],['Data',fdate(r.data)],['Status',stTxt(r)],['Cliente',r.cliente],['Loja',r.tipo!=='T'&&r.loja],['Origem',r.origem],['Destino',r.destino],['Série',r.serie],['Modelo',r.modelo],['Nota fiscal',r.nf||r.ov],['Cidade',r.cidade],['Transportadora / placa',r.transporte],['Endereço / fazenda',r.endereco],['Horímetro',r.horimetro&&r.horimetro+' h'],['Hora trilha',r.trilha&&r.trilha+' h'],['Conformidade',r.nota!==''&&r.nota!==undefined?fnota(r)+'%':''],['Itens com problema',r.nprob],['Registrado por',r.autorNome]].filter(x=>x[1]!==''&&x[1]!==undefined&&x[1]!==null&&x[1]!==false);
  const ph=(ids,w)=>(ids||[]).map(id=>'<img src="'+blob(id,w||360)+'" alt="">').join('');
  let h='<div class="pv-top"><h1>Agrosul – Check-list de Máquinas</h1><div>'+esc(tn(r))+' · Chassi '+esc(r.chassi)+' · '+esc(fdate(r.data))+'</div></div>';
  h+='<table class="pv-info">'+info.map(x=>'<tr><td>'+esc(x[0])+'</td><td><b>'+esc(String(x[1]))+'</b></td></tr>').join('')+'</table>';
