@@ -530,8 +530,9 @@ body.pv-on{overflow:hidden}
           <div class="fld wide" id="plaqFld"><label>Foto da plaqueta do chassi <span class="req">*</span></label><div class="ph plaqph" id="plaqPh"></div><span class="small muted">Fotografe a plaqueta com o número do chassi legível.</span></div>
           <div class="fld"><label for="data">Data <span class="req">*</span></label><input id="data" type="date" required></div>
           <div class="fld" data-only="implemento"><label for="implemento">Tipo de implemento</label><select id="implemento"></select></div>
-          <div class="fld" data-only="serie"><label for="serie">Série</label><select id="serie"></select></div>
-          <div class="fld"><label for="modelo">Modelo</label><input id="modelo" list="dlModelo" autocomplete="off"></div>
+          <div class="fld"><label for="categoria">Categoria</label><select id="categoria"></select></div>
+          <div class="fld"><label for="serie">Produto</label><select id="serie"></select></div>
+          <div class="fld"><label for="modelo">Modelo</label><input id="modelo" list="dlModelo" autocomplete="off" placeholder="Escolha ou digite"></div>
           <div class="fld"><label for="cliente">Cliente</label><input id="cliente" list="dlCli"></div>
           <div class="fld" data-not="T"><label for="loja">Loja</label><select id="loja" class="lojasel"></select></div>
           <div class="fld" id="fOrigem"><label for="origem" id="orLbl">Loja de origem <span class="req">*</span></label><select id="origem" class="lojasel"></select></div>
@@ -1309,6 +1310,10 @@ Escarificador / ripper (se houver)`)},
 ];
 const IMPL=['Grade','Guincho / conjunto frontal','Carreta graneleira','Descompactador','Triturador','Mega plaina','Rolo faca','Distribuidor de nutrientes','Outro'];
 
+// Base de dados de categorias, produtos e modelos (planilha CHECK.xlsx)
+const CATALOGO={"cats":["CA","DB","DN","PV","IMP","TR","PC","CP","PL","PEÇAS","JDC","GATTOR"],"grupos":{"TRATOR":{"p":["TR JARDIM","TR 3","TR 5","CARRO","TR 6","TR 7","TR 8","TR 9","TR CASE","TR VALTRA","TR NEW HOLLAND","TR MASSEY","TR FENDT","GATTOR","OUTROS"],"m":["TR JARDIM","GATTOR","TR 3036EN","TR RELIQUIA","TR 5060E","TR 5070E","TR 5078E","TR 5080E","TR 5080EN","TR 5090E","TR 6100J","TR 6115J","TR 6125J","TR 6135J","TR 6145J","TR 6150J","TR 6150M","TR 6165J","TR 6170J","TR 6170M","TR 6190J","TR 6190M","TR 6210J","TR 6210M","TR 7200J","TR 7210J","TR 7215J","TR 7225J","TR 7230M","TR 7715","TR 7815","TR 8250R","TR 8270R","TR 8295R","TR 8320R","TR 8335R","TR 8345R","TR 8370R","TR 8400R","TR 8410R","TR 9440","TR 9490","TR 9540","TR 9590","TR 9620","TR 9640","TR 9RX","TR CASE","TR VALTRA","TR MASSEY","TR NEW HOLLAND","TR FENDT","COLHEITADEIRA","CA 9650","CA 9670","CA 9750","CA 9770","CA S400","CA S440","CA S500","CA S550","CA S660","CA S670","CA S680","CA S690","CA S760","CA S770","CA S780","CA S790","CA S7 700","CA S7 800","CA S7 900","CA X9","CA CASE","CA VALTRA","CA FENDT","CA IDEAL","CA CLAAS","CA NEW HOLLAND","PLATAFORMA","PC 0625","PC 0630","PC 0635","PC 635","PC 640","PC 645","PC 730FD","PC 735FD","PC 740FD","PC 745FD","PC RDF30","PC RDF35","PC RDF40","PC RDF45","PC HD50","PLATAFORMA DE MILHO","PC CASE","PC NEW HOLLAND","PC MASSEY","PC FENDT","PC VALTRA","PC CLAAS","PLANTADEIRA","PL 1109","PL 1113","PL 1213","PL 2115","PL 2117","PL 2122","PL 2126","PL 2130","PL 2134","PL DB40","PL DB50","PL DB74","PL DB90","PL 3123","PL 3127","PL 3131","LINHAS","PL CASE","PL VALTRA","PL MACANUCA","PL JUMIL","PL STARA","PL HORSCH","COTTON","CP 9986","CP 9996","CP 7660","CP 7760","CP C690","CP C770","PULVERIZADOR","PV M4025","PV M4030","PV M4040","PV 230","PV PLA 125","PV 400R","PV 4630","PV 4730","DN 4040","DN 400R","DRY BOX","PV MONTANA","PV JACTO","PV CASE","PV VALTRA","PV NEW HOLLAND","PV FENDT","IMPLEMENTO","ATOMIZADOR","ARADO","CAÇAMBA","CAIXA SEMEADORA","CALCAREADEIRA","CONJUNTO FRONTAL","CARRETA AGRICOLA","CARRETA PLATAFORMA","CARRETA","CARRETA GRANELEIRA","COLHEDORA DE FORRAGEM","CONCHA DIANTEIRA","DISTRIBUIDOR","DEBULHADOR","DESCOMPACTADOR","EMBUTIDORA","EMPILHADOR DE PALLET","EXTRATORA","ESCARIFICADOR","EXTESÃO DE CHASSI","GUINCHO BIG BAG","GARFO AGRICOLA","GRADE ARADORA","GRADE NIVELADORA","KIT ALTINA","KIT TRANSPORTABILIDADE","LAMINA FRONTAL","PA HRIDRÁULICA","PAMPER","PEFURADOR DE SOLO","PLAINA","PV DE SUCO","PV ARRASTO","ROÇADEIRA","TANDEM","TANQUE INOCULANTE","TERRACIADOR","TRICHA","VAGÃO FORRAGEIRO","LINHA AMARELA","PÁ CARREGADEIRA","PÁ CARREGADEIRA 444G","PÁ CARREGADEIRA 524P","PÁ CARREGADEIRA 544P","PÁ CARREGADEIRA 624P","PÁ CARREGADEIRA 644P","PÁ CARREGADEIRA 724P","PÁ CARREGADEIRA 744P","PÁ CARREGADEIRA 744K III","PÁ CARREGADEIRA 824L","PÁ CARREGADEIRA 824K II","PÁ CARREGADEIRA 844P","ESCAVADEIRA","ESCAVADEIRA E215C EVO","MOTONIVELADORA","MOTONIVELADORA GR1803BR","MOTONIVELADORA GR1905BR","MOTONIVELADORA 673SL","RETROESCAVADEIRA","RETROESCAVADEIRA 580N","RETROESCAVADEIRA 580N S2","RETROESCAVADEIRA B80C","RETROESCAVADEIRA B95C","RETROESCAVADEIRA B110C","TRATOR DE ESTEIRA","TRATOR DE ESTEIRA 1150L","TRATOR DE ESTEIRA 1650L","TRATOR DE ESTEIRA 2050M","VAZIO","LIXO","TELEHANDLER","CARRO","UNIDADE DE COTTON","DESEMBARQUE / MUNCK","PEÇAS","TR 8230","TR 8260R","TR 8540","PV 230M","TR 5075","TR 3041","OUTROS"]},"COLHEITADEIRA":{"p":["CA S5","CA S","CA S7","CA X9","CA STS","CA VALTRA","CA CASE","CA NEW HOLAND","CA FENDT","CA MASSEY","CA CLAAS","OUTROS"],"m":["CA 9650","CA 9670","CA 9750","CA 9770","CA S400","CA S440","CA S500","CA S550","CA S660","CA S670","CA S680","CA S690","CA S760","CA S770","CA S780","CA S790","CA S7 700","CA S7 800","CA S7 900","CA X9","CA CASE","CA VALTRA","CA FENDT","CA IDEAL","CA CLAAS","CA NEW HOLLAND","OUTROS"]},"PLATAFORMA":{"p":["PC F","PC FD","PC HD","PC RDF","PC MILHO","PC VALTRA","PC CASE","PC NEW HOLLAND","PC MASSEY","PC FENDT","PC CLAAS","OUTROS"],"m":["PC 0625","PC 0630","PC 0635","PC 635","PC 640","PC 645","PC 730FD","PC 735FD","PC 740FD","PC 745FD","PC RDF30","PC RDF35","PC RDF40","PC RDF45","PC HD50","PC CASE","PC NEW HOLLAND","PC MASSEY","PC FENDT","PC VALTRA","PC CLAAS","OUTROS"]},"PLANTADEIRA":{"p":["PL 1100","PL 2100","PL 3100","PL DB","PL CASE","PL VALTRA","PL MACANUCA","PL JUMIL","PL STARA","PL HORSCH","OUTROS"],"m":["PL 1109","PL 1113","PL 1213","PL 2115","PL 2117","PL 2122","PL 2126","PL 2130","PL 2134","PL DB40","PL DB50","PL DB74","PL DB90","PL 3123","PL 3127","PL 3131","PL CASE","PL VALTRA","PL MACANUCA","PL JUMIL","PL STARA","PL HORSCH","OUTROS"]},"COTTON":{"p":["CP C6","CP C7","COTTON","OUTROS"],"m":["CP 9986","CP 9996","CP 7660","CP 7760","CP C690","CP C770","OUTROS"]},"PULVERIZADOR":{"p":["PV M4000","PV 4730","PV 4630","PV 400R","DN 4000","DN","PV PLA","PV CASE","PV VALTRA","PV NEW HOLLAND","PV FENDT","PV 230M","OUTROS"],"m":["PV M4025","PV M4030","PV M4040","PV 230","PV PLA 125","PV 400R","PV 4630","PV 4730","DN 4040","DN 400R","DRY BOX","PV MONTANA","PV JACTO","PV CASE","PV VALTRA","PV NEW HOLLAND","PV FENDT","OUTROS"]},"IMPLEMENTO":{"p":["IMPLEMENTOS","OUTROS"],"m":["ATOMIZADOR","ARADO","CAÇAMBA","CAIXA SEMEADORA","CALCAREADEIRA","CONJUNTO FRONTAL","CARRETA AGRICOLA","CARRETA PLATAFORMA","CARRETA","CARRETA GRANELEIRA","COLHEDORA DE FORRAGEM","CONCHA DIANTEIRA","DISTRIBUIDOR","DEBULHADOR","DESCOMPACTADOR","EMBUTIDORA","EMPILHADOR DE PALLET","EXTRATORA","ESCARIFICADOR","EXTESÃO DE CHASSI","GUINCHO BIG BAG","GARFO AGRICOLA","GRADE ARADORA","GRADE NIVELADORA","KIT ALTINA","LAMINA FRONTAL","PA HRIDRÁULICA","PAMPER","PEFURADOR DE SOLO","PLAINA","PULVERIZADOR","PV DE SUCO","PV ARRASTO","ROÇADEIRA","TANDEM","TANQUE INOCULANTE","TERRACIADOR","TRICHA","VAGÃO FORRAGEIRO","OUTROS"]},"LINHA AMARELA":{"p":["MOTONIVELADORA","PÁ CARREGADEIRA","RETROESCAVADEIRA","TRATOR DE ESTEIRA","ESCAVADEIRA","OUTROS"],"m":["OUTROS"]},"DIVERSOS":{"p":["UNIDADE DE COTTON","PEÇAS","OUTROS"],"m":["OUTROS"]}}};
+const CAT_GRUPO={TR:'TRATOR',GATTOR:'TRATOR',CA:'COLHEITADEIRA',PC:'PLATAFORMA',PL:'PLANTADEIRA',DB:'PLANTADEIRA',CP:'COTTON',PV:'PULVERIZADOR',DN:'PULVERIZADOR',IMP:'IMPLEMENTO',JDC:'LINHA AMARELA','PEÇAS':'DIVERSOS'};
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -1321,7 +1326,7 @@ const SUB={R:['Recebimento de fábrica (novo)',SUB_TR_R,'Recebimento de seminovo
 const tn=r=>r.subtipo||(r.tipo==='T'?SUB_TR_E:TN[r.tipo]);
 const MAXF=3,MAXA=30,MAXMB=15,blob=(id,w)=>LOCURL[id]||(String(id).startsWith('loc_')?'':'https://lh3.googleusercontent.com/d/'+encodeURIComponent(id)+'=w'+(w||320)),fileUrl=id=>'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view';
 const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
-const HEAD=['chassi','data','implemento','serie','modelo','cliente','loja','endereco','horimetro','trilha','origem','destino','transporte','motivo','nf','cidade','subtipo','obs','vistoriador','responsavel','motorista'];
+const HEAD=['chassi','data','implemento','categoria','serie','modelo','cliente','loja','endereco','horimetro','trilha','origem','destino','transporte','motivo','nf','cidade','subtipo','obs','vistoriador','responsavel','motorista'];
 
 // ---------- definição dos check-lists ----------
 function parse(txt){const secs=[];let cur=null;const seen=new Set();
@@ -1392,7 +1397,7 @@ function openFicha(ch,id,keep){curCh=ch;const g0=groups().find(x=>x.ch===ch);if(
  const g=Object.assign({},g0,{rs,lastR:rs.find(x=>x.tipo==='R'),lastE:rs.find(x=>x.tipo==='E')});
  curId=id&&g.rs.some(r=>r.id===id)?id:g.rs[0].id;const m=M[g.maq]||{};
  $('fCh').textContent=ch;$('fMq').textContent=(m.n||'Máquina').toUpperCase()+' · CHASSI';
- $('fSub').textContent=[g.local,g.cliente||'Cliente não informado',g.last.implemento,g.last.serie?'Série '+g.last.serie:'',g.last.modelo,g.rs.length+(g.rs.length>1?' vistorias':' vistoria')].filter(Boolean).join(' · ');
+ $('fSub').textContent=[g.local,g.cliente||'Cliente não informado',g.last.implemento,g.last.serie||'',g.last.modelo,g.rs.length+(g.rs.length>1?' vistorias':' vistoria')].filter(Boolean).join(' · ');
  $('fBtns').innerHTML=canWrite?'<button class="btn pri" type="button" data-nv="R">Novo recebimento</button><button class="btn or" type="button" data-nv="E">Nova entrega</button>':'';
  let c='';const T0=rs.find(x=>x.tipo==='T'&&x.transfStatus==='transito');
  if(T0){const pode=me&&(isAdmin||!me.loja||sameL(me.loja,T0.destino)),n=nNo(T0),ok=Number(T0.nok)||0;
@@ -1407,7 +1412,7 @@ function openFicha(ch,id,keep){curCh=ch;const g0=groups().find(x=>x.ch===ch);if(
  renderDet(g.rs.find(r=>r.id===curId));show('vFicha',keep)}
 function renderDet(r){if(!r){$('fDet').innerHTML='';return}
  const it=r.itens||{},list=itemsFor(r.maq,r.tipo),resp=list.filter(x=>it[x.k]&&it[x.k].r).length,n=nNo(r);
- const info=[['Máquina',mName(r.maq)+(r.implemento?' – '+r.implemento:'')],['Tipo',tn(r)],['Data',fdate(r.data)],['Cliente',r.cliente],['Loja',r.tipo!=='T'&&r.loja],['Origem',r.origem],['Destino',r.destino],['Transportadora / placa',r.transporte],['Nota fiscal',r.nf||r.ov],['Cidade',r.cidade],['Conformidade',r.nota!==''&&r.nota!==undefined?fnota(r)+'%':''],['Motivo',r.motivo],['Endereço',r.endereco],['Série',r.serie],['Modelo',r.modelo],['Horímetro / hora motor',r.horimetro&&r.horimetro+' h'],['Hora trilha',r.trilha&&r.trilha+' h'],['Vistoriador',r.vistoriador],['Entregou / recebeu',r.responsavel],['Motorista',r.motorista]].filter(x=>x[1]);
+ const info=[['Máquina',mName(r.maq)+(r.implemento?' – '+r.implemento:'')],['Tipo',tn(r)],['Data',fdate(r.data)],['Cliente',r.cliente],['Loja',r.tipo!=='T'&&r.loja],['Origem',r.origem],['Destino',r.destino],['Transportadora / placa',r.transporte],['Nota fiscal',r.nf||r.ov],['Cidade',r.cidade],['Conformidade',r.nota!==''&&r.nota!==undefined?fnota(r)+'%':''],['Motivo',r.motivo],['Endereço',r.endereco],['Categoria',r.categoria],['Produto',r.serie],['Modelo',r.modelo],['Horímetro / hora motor',r.horimetro&&r.horimetro+' h'],['Hora trilha',r.trilha&&r.trilha+' h'],['Vistoriador',r.vistoriador],['Entregou / recebeu',r.responsavel],['Motorista',r.motorista]].filter(x=>x[1]);
  let h='<div class="card sec"><div class="row" style="justify-content:space-between"><h3 style="font-size:24px">'+tn(r)+' de '+esc(fdate(r.data))+'</h3><div class="row">'+
   (canEditRec(r)?'<button class="btn" type="button" id="dEdit">Editar</button>':'')+'<button class="btn pri" type="button" id="dPdf">Gerar PDF</button><button class="btn" type="button" id="dPdfD">PDF no Drive</button><button class="btn" type="button" id="dCopy">Copiar resumo</button><a class="btn" id="dWa" target="_blank" rel="noopener">WhatsApp</a>'+(isAdmin?'<button class="btn dang" type="button" id="dDel">Excluir</button>':'')+'</div></div>'+
   anaHTML(r)+'<dl>'+info.map(x=>'<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>').join('')+'</dl>'+
@@ -1447,7 +1452,7 @@ function openForm({tipo,ch,rec,receber}={}){
  else{let d=null;try{d=JSON.parse(localStorage.getItem(draftKey())||'null')}catch(e){}
   if(d&&!ch&&!tipo&&(d.chassi||d.maq)){form=d;toast('Rascunho recuperado.')}else form=blankForm();
   if(ch){form=blankForm();form.chassi=ch;prefill(true)}if(tipo)form.tipo=tipo
-  if(receber){const T=receber;form=blankForm();Object.assign(form,{chassi:T.chassi,maq:T.maq,tipo:'R',subtipo:SUB_TR_R,origem:T.origem,transfId:T.id,loja:T.destino,cliente:T.cliente,modelo:T.modelo,serie:T.serie,implemento:T.implemento,nf:T.nf,cidade:T.cidade,transporte:T.transporte,motorista:T.motorista})}
+  if(receber){const T=receber;form=blankForm();Object.assign(form,{chassi:T.chassi,maq:T.maq,tipo:'R',subtipo:SUB_TR_R,origem:T.origem,transfId:T.id,loja:T.destino,cliente:T.cliente,modelo:T.modelo,serie:T.serie,categoria:T.categoria,implemento:T.implemento,nf:T.nf,cidade:T.cidade,transporte:T.transporte,motorista:T.motorista})}
   if(me&&me.loja){if(!form.loja)form.loja=me.loja}}
  form.itens=form.itens||{};
  $('frTitle').textContent=rec?'Editar vistoria':form.transfId?'Receber máquina transferida':'Nova vistoria';
@@ -1462,6 +1467,13 @@ $('plaqPh').addEventListener('click',e=>{const b=e.target.closest('button,img[da
  if(b.dataset.cam){if(!assets){toast('Seu acesso não permite enviar fotos.');return}pendK=PLAQ;const fi=$('fileIn');fi.value='';fi.click();return}
  if(b.dataset.rm!=null){const a=form.itens[PLAQ]||{};(a.p||[]).splice(+b.dataset.rm,1);renderPlaq();saveDraft()}});
 function renderAx(){form.anexos=form.anexos||[];$('axList').innerHTML=form.anexos.length?axHTML(form.anexos,true):'<span class="small muted">Nenhum anexo.</span>';$('btGFoto').disabled=$('btAnexo').disabled=!assets||form.anexos.length>=MAXA}
+function catPadrao(maq){if(CATALOGO.cats.includes(maq))return maq;if(maq==='GF')return'IMP';const x=M[maq];return x&&x.linha==='amarela'?'JDC':''}
+function opts(l,v,vazio){return(vazio?'<option value="">'+vazio+'</option>':'')+l.concat(v&&!l.includes(v)?[v]:[]).map(x=>'<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>').join('')}
+function catFill(){if(!form)return;if(!form.categoria&&form.maq)form.categoria=catPadrao(form.maq);
+ const G=CATALOGO.grupos[CAT_GRUPO[form.categoria]||'']||{p:[],m:[]},mm=(M[form.maq]||{}).modelos||[];
+ const prods=G.p.length?G.p:mm;$('categoria').innerHTML=opts(CATALOGO.cats,form.categoria,'Escolha…');$('serie').innerHTML=opts(prods,form.serie,'Escolha…');
+ const pr=(form.serie||'').toUpperCase(),todos=G.m.length>1?G.m:[],flt=pr&&pr!=='OUTROS'?todos.filter(x=>x.toUpperCase().startsWith(pr)&&x.toUpperCase()!==pr):[];
+ $('dlModelo').innerHTML=(flt.length?flt.concat(['OUTROS']):todos).map(x=>'<option value="'+esc(x)+'">').join('')}
 function renderAll(){const m=M[form.maq];renderAx();renderPlaq();
  $('mqGrid').innerHTML=LINHAS.map(([lk,ln])=>{const v=MAQ.filter(x=>(x.linha||'verde')===lk&&(!x.oculto||x.id===form.maq));return v.length?'<h4 class="mqh '+lk+'">'+ln+'</h4>'+v.map(x=>'<button type="button" data-mq="'+x.id+'" class="'+(x.id===form.maq?'on':'')+'" aria-pressed="'+(x.id===form.maq)+'"><b>'+esc(x.n)+'</b><span>'+esc(x.d)+'</span></button>').join(''):''}).join('');
  $('headCard').hidden=!m;$('photoNote').hidden=!m;
@@ -1471,7 +1483,7 @@ function renderAll(){const m=M[form.maq];renderAx();renderPlaq();
  if(form.tipo==='T')form.subtipo=SUB_TR_E;const sl=$('subtipo');sl.innerHTML='<option value="">Escolha…</option>'+SUB[base].concat(form.subtipo&&!SUB[base].includes(form.subtipo)?[form.subtipo]:[]).map(x=>'<option'+(x===form.subtipo?' selected':'')+'>'+esc(x)+'</option>').join('');sl.disabled=!!form.transfId;
  $('stLbl').firstChild.textContent=base==='R'?'Tipo de recebimento ':'Tipo de entrega ';
  const trR=base==='R'&&form.subtipo===SUB_TR_R;$('fOrigem').hidden=!(form.tipo==='T'||trR);$('fDestino').hidden=form.tipo!=='T';$('orLbl').firstChild.textContent=trR?'Veio da loja ':'Sai da loja ';
- {const ml=m.modelos||[],ser=(m.h||[]).includes('serie');$('serie').innerHTML='<option value="">—</option>'+ml.concat(form.serie&&!ml.includes(form.serie)?[form.serie]:[]).map(x=>'<option'+(x===form.serie?' selected':'')+'>'+esc(x)+'</option>').join('');$('dlModelo').innerHTML=ser?'':ml.map(x=>'<option value="'+esc(x)+'">').join('');$('modelo').placeholder=!ser&&ml.length?'Escolha ou digite':''}
+ catFill();
  const T=form.tipo==='T';for(const f of document.querySelectorAll('[data-only]'))f.hidden=!(m.h||[]).includes(f.dataset.only)||(T&&f.dataset.only!=='implemento'&&f.dataset.only!=='serie'&&f.dataset.only!=='horimetro');
  for(const f of document.querySelectorAll('#headCard [data-on]'))f.hidden=!T;for(const f of document.querySelectorAll('#headCard [data-not]'))f.hidden=T;$('origem').disabled=!!form.transfId;
  $('btSave').textContent=T?'Salvar entrega (transferência)':form.transfId?'Confirmar recebimento':'Salvar vistoria';renderBanner();
@@ -1491,7 +1503,7 @@ function updProg(){const list=form.maq?itemsFor(form.maq,form.tipo):[],it=form.i
 
 $('mqGrid').addEventListener('click',async e=>{const b=e.target.closest('[data-mq]');if(!b||b.dataset.mq===form.maq)return;
  if(form.maq&&Object.keys(form.itens).some(k=>k!==PLAQ)&&!await ask('Trocar tipo de máquina?','As respostas e fotos já marcadas neste check-list serão descartadas.','Trocar'))return;
- if(form.maq){const pl=form.itens[PLAQ];form.itens={};if(pl)form.itens[PLAQ]=pl}form.maq=b.dataset.mq;renderAll();saveDraft();$('headCard').scrollIntoView({behavior:'smooth',block:'start'})});
+ if(form.maq){const pl=form.itens[PLAQ];form.itens={};if(pl)form.itens[PLAQ]=pl}form.maq=b.dataset.mq;form.categoria=catPadrao(form.maq);form.serie=({RE:'RETROESCAVADEIRA',ES:'ESCAVADEIRA',PCG:'PÁ CARREGADEIRA',MN:'MOTONIVELADORA',TE:'TRATOR DE ESTEIRA',IMP:'IMPLEMENTOS',GF:'IMPLEMENTOS'})[form.maq]||'';renderAll();saveDraft();$('headCard').scrollIntoView({behavior:'smooth',block:'start'})});
 $('secs').addEventListener('click',e=>{const b=e.target.closest('button,img[data-big]');if(!b)return;
  if(b.dataset.big){big(b.dataset.big,'');return}
  if(b.dataset.all!=null){for(const x of secsFor(form.maq,form.tipo)[b.dataset.all].i){const a=form.itens[x.k]=form.itens[x.k]||{};if(!a.r)a.r=x.neg?'N':'S'}renderSecs();updProg();saveDraft();return}
@@ -1514,6 +1526,8 @@ $('fileIn').addEventListener('change',async()=>{const f=$('fileIn').files[0],k=p
  catch(e){toast(e.message||'Não foi possível enviar a foto. Tente de novo.')}
  if(k===PLAQ)renderPlaq();else rowRefresh(k);updProg()});
 for(const k of HEAD)$(k).addEventListener('input',()=>{form[k]=$(k).value;saveDraft()});
+$('categoria').addEventListener('change',()=>{form.categoria=$('categoria').value;form.serie='';form.modelo='';$('modelo').value='';catFill();saveDraft()});
+$('serie').addEventListener('change',()=>{form.serie=$('serie').value;catFill();saveDraft()});
 $('btGFoto').innerHTML=CAM+'Adicionar fotos';$('btAnexo').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.5 8.5a5 5 0 01-7-7L14 4.5a3.5 3.5 0 015 5L10.5 18a2 2 0 01-3-3L15 7.5"/></svg>Anexar arquivo';
 $('btGFoto').onclick=()=>{if(!assets){toast('Seu acesso não permite enviar arquivos.');return}$('gFotoIn').value='';$('gFotoIn').click()};
 $('btAnexo').onclick=()=>{if(!assets){toast('Seu acesso não permite enviar arquivos.');return}$('anexoIn').value='';$('anexoIn').click()};
@@ -1544,13 +1558,13 @@ $('subtipo').addEventListener('change',()=>{const v=$('subtipo').value;form.subt
 function prefill(silent){const ch=norm(form.chassi);$('prefill').textContent='';if(!ch||editId)return;
  const g=groups().find(x=>x.ch===ch);if(!g)return;const L=g.rs[0];
  if(!form.maq||silent)form.maq=L.maq;
- for(const k of['cliente','endereco','serie','modelo','implemento','nf','cidade'])if(!form[k]&&L[k])form[k]=L[k];
+ for(const k of['cliente','endereco','categoria','serie','modelo','implemento','nf','cidade'])if(!form[k]&&L[k])form[k]=L[k];
  const src=g.rs.find(r=>r.tipo!=='M'&&r.maq===form.maq);
  if(src)for(const x of itemsFor(form.maq,'R'))if(x.f){const s=(src.itens||{})[x.k];if(s&&s.f){const cur=form.itens[x.k]=form.itens[x.k]||{};cur.f=cur.f||{};for(const[fk]of x.f)if(!cur.f[fk]&&s.f[fk])cur.f[fk]=s.f[fk]}}
  if(silent){const re=g.rs.find(r=>r.tipo!=='M');form.tipo=re&&re.tipo==='R'?'E':'R';form.subtipo=''}
  {const onde_=L.tipo==='T'?(L.destino||''):(L.tipo!=='E'?(L.loja||''):'');if(onde_){form.origem=onde_;if(!silent)$('origem').value=form.origem}}
  $('prefill').textContent='Dados puxados da última vistoria ('+tn(L).toLowerCase()+' de '+fdate(L.data)+').';
- if(!silent){for(const k of['cliente','loja','endereco','serie','modelo','implemento','nf','cidade'])$(k).value=form[k]||'';renderAll()}}
+ if(!silent){for(const k of['cliente','loja','endereco','categoria','serie','modelo','implemento','nf','cidade'])$(k).value=form[k]||'';renderAll()}}
 
 $('fm').addEventListener('submit',async e=>{e.preventDefault();if(!db){toast('Banco indisponível: não foi possível salvar.');return}
  for(const k of HEAD)if(!$(k).disabled)form[k]=$(k).value.trim();form.chassi=norm(form.chassi);if(form.tipo==='T')form.subtipo=SUB_TR_E;
@@ -1637,15 +1651,15 @@ for(const id of['mDe','mAte']){$(id).addEventListener('change',()=>{for(const b 
 for(const id of['mLoja','mMaq','mSt'])$(id).addEventListener('change',renderMov);$('mQ').addEventListener('input',renderMov);
 $('mCsv').onclick=async()=>{const base=movRows(),rows=mTipo?base.filter(r=>r.tipo===mTipo||(mTipo==='E'&&r.tipo==='T')):base;
  const q2=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
- const cols=['Status','Data','Tipo de vistoria','Chassi','Máquina','Implemento','Modelo','Nota fiscal','Cidade','Cliente','Loja','Origem','Destino','Transportadora/placa','Motivo','Horímetro','Usuário','Vistoriador','Motorista','Quem entregou/recebeu','Resultado (%)','Pendências','Itens com problema','Fotos','Anexos','Observações'];
- const data=[cols.map(q2).join(';')].concat(rows.map(r=>[stTxt(r),fdate(r.data),tn(r),r.chassi,mName(r.maq),r.implemento,r.modelo,r.nf||r.ov,r.cidade,r.cliente,r.tipo==='T'?'':r.loja,r.origem,r.destino,r.transporte,r.motivo,r.horimetro,r.autorNome,r.vistoriador,r.motorista,r.responsavel,fnota(r),nNo(r),r.probs,nFotos(r),nAx(r),r.obs].map(q2).join(';'))).join('\r\n');
- baixarCsv(data,'checklists-aplicados-'+today()+'.csv')};
+ const cols=['Status','Data','Tipo de vistoria','Chassi','Máquina','Implemento','Categoria','Produto','Modelo','Nota fiscal','Cidade','Cliente','Loja','Origem','Destino','Transportadora/placa','Motivo','Horímetro','Usuário','Vistoriador','Motorista','Quem entregou/recebeu','Resultado (%)','Pendências','Itens com problema','Fotos','Anexos','Observações'];
+ const data=[cols.map(q2).join(';')].concat(rows.map(r=>[stTxt(r),fdate(r.data),tn(r),r.chassi,mName(r.maq),r.implemento,r.categoria,r.serie,r.modelo,r.nf||r.ov,r.cidade,r.cliente,r.tipo==='T'?'':r.loja,r.origem,r.destino,r.transporte,r.motivo,r.horimetro,r.autorNome,r.vistoriador,r.motorista,r.responsavel,fnota(r),nNo(r),r.probs,nFotos(r),nAx(r),r.obs].map(q2).join(';'))).join('\r\n');
+ baixarCsv(data,'vistorias-'+today()+'.csv')};
 
 $('btCsv').onclick=async()=>{const{v}=visible();const rows=v.flatMap(g=>g.rs).sort((a,b)=>(a.chassi||'').localeCompare(b.chassi||'')||(a.data||'').localeCompare(b.data||''));
- const cols=['Chassi','Máquina','Implemento','Tipo','Data','Cliente','Loja','Endereço','Série','Modelo','Horímetro','Hora trilha','KM','Vistoriador','Entregou/recebeu','Motorista','Qtd. problemas','Itens com problema','Fotos','Anexos','Observações'];
+ const cols=['Chassi','Máquina','Implemento','Tipo','Data','Cliente','Loja','Endereço','Categoria','Produto','Modelo','Horímetro','Hora trilha','KM','Vistoriador','Entregou/recebeu','Motorista','Qtd. problemas','Itens com problema','Fotos','Anexos','Observações'];
  const q2=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
  const lines=[cols.map(q2).join(';')].concat(rows.map(r=>{const list=itemsFor(r.maq,r.tipo);
-  return[r.chassi,mName(r.maq),r.implemento,tn(r),fdate(r.data),r.cliente,r.loja,r.endereco,r.serie,r.modelo,r.horimetro,r.trilha,r.km,r.vistoriador,r.responsavel,r.motorista,nNo(r),
+  return[r.chassi,mName(r.maq),r.implemento,tn(r),fdate(r.data),r.cliente,r.loja,r.endereco,r.categoria,r.serie,r.modelo,r.horimetro,r.trilha,r.km,r.vistoriador,r.responsavel,r.motorista,nNo(r),
    r.probs||'',nFotos(r),nAx(r),r.obs].map(q2).join(';')}));
  const data=lines.join('\r\n');
  baixarCsv(data,'checklist-maquinas-'+today()+'.csv')};
@@ -1885,7 +1899,7 @@ function rTxtMap(tipo){return{S:rTxt('S',tipo),N:rTxt('N',tipo),NA:rTxt('NA',tip
 
 // ---------- PDF rápido: monta a página no próprio celular e abre "Imprimir / Salvar como PDF" ----------
 async function pdfRapido(r){const it=r.itens||{},a=r.assinaturas||{};await carregarAssinaturas(Object.values(a));
- const info=[['Tipo',tn(r)],['Máquina',mName(r.maq)+(r.implemento?' – '+r.implemento:'')],['Chassi',r.chassi],['Data',fdate(r.data)],['Status',stTxt(r)],['Cliente',r.cliente],['Loja',r.tipo!=='T'&&r.loja],['Origem',r.origem],['Destino',r.destino],['Série',r.serie],['Modelo',r.modelo],['Nota fiscal',r.nf||r.ov],['Cidade',r.cidade],['Transportadora / placa',r.transporte],['Endereço / fazenda',r.endereco],['Horímetro',r.horimetro&&r.horimetro+' h'],['Hora trilha',r.trilha&&r.trilha+' h'],['Conformidade',r.nota!==''&&r.nota!==undefined?fnota(r)+'%':''],['Itens com problema',r.nprob],['Registrado por',r.autorNome]].filter(x=>x[1]!==''&&x[1]!==undefined&&x[1]!==null&&x[1]!==false);
+ const info=[['Tipo',tn(r)],['Máquina',mName(r.maq)+(r.implemento?' – '+r.implemento:'')],['Chassi',r.chassi],['Data',fdate(r.data)],['Status',stTxt(r)],['Cliente',r.cliente],['Loja',r.tipo!=='T'&&r.loja],['Origem',r.origem],['Destino',r.destino],['Categoria',r.categoria],['Produto',r.serie],['Modelo',r.modelo],['Nota fiscal',r.nf||r.ov],['Cidade',r.cidade],['Transportadora / placa',r.transporte],['Endereço / fazenda',r.endereco],['Horímetro',r.horimetro&&r.horimetro+' h'],['Hora trilha',r.trilha&&r.trilha+' h'],['Conformidade',r.nota!==''&&r.nota!==undefined?fnota(r)+'%':''],['Itens com problema',r.nprob],['Registrado por',r.autorNome]].filter(x=>x[1]!==''&&x[1]!==undefined&&x[1]!==null&&x[1]!==false);
  const ph=(ids,w)=>(ids||[]).map(id=>'<img src="'+blob(id,w||360)+'" alt="">').join('');
  let h='<div class="pv-top"><h1>Agrosul – Check-list de Máquinas</h1><div>'+esc(tn(r))+' · Chassi '+esc(r.chassi)+' · '+esc(fdate(r.data))+'</div></div>';
  h+='<table class="pv-info">'+info.map(x=>'<tr><td>'+esc(x[0])+'</td><td><b>'+esc(String(x[1]))+'</b></td></tr>').join('')+'</table>';
