@@ -314,6 +314,11 @@ body.pv-on{overflow:hidden}
 .cf{display:inline-block;width:70px;height:6px;border-radius:3px;background:var(--line);overflow:hidden;vertical-align:middle}.cf i{display:block;height:100%}
 .cf.ok i{background:#1d7a45}.cf.mid i{background:#d98a1c}.cf.bad i{background:#c62e1e}.cf.none{background:none;width:auto}.cfn{font-size:13px;margin-left:6px}
 @media(max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.pg2{grid-template-columns:1fr}.tile .tn{font-size:26px}.vrow{flex-wrap:wrap}.vr{flex-direction:row;align-items:center;min-width:0;width:100%;justify-content:space-between;padding-left:48px}}
+.pastas{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:0 0 14px}
+.pasta{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer;text-align:left;min-height:84px}
+.pasta .pi{font-size:20px;line-height:1}.pasta b{font-size:17px}.pasta .pl{font-size:11px;color:var(--mut)}.pasta .pn{font-size:13px;font-weight:700;margin-top:auto}.pasta .pn em{font-style:normal;color:#c62e1e;font-weight:700;margin-left:4px}
+.pasta.on{border-color:var(--g);background:#e9f3ec;box-shadow:inset 0 0 0 1px var(--g)}
+@media(max-width:700px){.pastas{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -489,7 +494,8 @@ body.pv-on{overflow:hidden}
 
   <section id="vMov" class="view">
     <h2 style="font-size:34px;margin:4px 0 6px">Vistorias</h2>
-    <p class="muted" style="margin:0 0 14px">Recebimentos, entregas, transferências e montagens, do mais recente para o mais antigo.</p>
+    <p class="muted" style="margin:0 0 10px">Separadas por categoria. Toque numa pasta para ver só aquelas máquinas.</p>
+    <div class="pastas" id="mPastas"></div>
     <div class="card">
       <div class="grid">
         <div class="fld wide"><label for="mQ">Chassi</label><input id="mQ" type="search" autocomplete="off" placeholder="Digite o chassi, NF ou cliente…" class="bigq"></div>
@@ -1627,7 +1633,10 @@ function fillLists(){const lj=new Set(LOJAS),cl=new Set();for(const r of all){fo
  for(const id of['mLoja','aLoja','pLoja']){const cur=$(id).value;$(id).innerHTML=opts(cur,'Todas as lojas');$(id).value=cur}
  for(const el of document.querySelectorAll('select.lojasel')){const cur=el.value||(form&&form[el.id])||'';el.innerHTML=opts(cur);if(cur&&!L.includes(cur))el.insertAdjacentHTML('beforeend','<option selected>'+esc(cur)+'</option>');el.value=cur}}
 $('mMaq').innerHTML+=MAQ.map(m=>'<option value="'+m.id+'">'+esc(m.n)+'</option>').join('');
-let mTipo='';
+let mTipo='',mCat='';
+const catDe=r=>r.categoria||catPadrao(r.maq)||'OUTROS';
+const CAT_NOME={TR:'Tratores',GATTOR:'Gator',CA:'Colheitadeiras',PC:'Plataformas',PL:'Plantadeiras',DB:'Plantadeiras DB',CP:'Cotton',PV:'Pulverizadores',DN:'Distribuidores',IMP:'Implementos',JDC:'Linha amarela','PEÇAS':'Peças',OUTROS:'Outros'};
+const pendente=r=>r.status==='reaberto'||r.status==='reprovado'||(r.status||'analise')==='analise'||(r.tipo==='T'&&r.transfStatus==='transito');
 function setPer(p){const d=new Date(),y=d.getFullYear(),mo=d.getMonth(),f=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
  let de='',ate='';if(p==='mes'){de=f(new Date(y,mo,1));ate=today()}else if(p==='ant'){de=f(new Date(y,mo-1,1));ate=f(new Date(y,mo,0))}else if(p==='90'){de=f(new Date(y,mo,d.getDate()-89));ate=today()}else if(p==='ano'){de=y+'-01-01';ate=today()}
  $('mDe').value=de;$('mAte').value=ate;for(const b of $('mPer').children)b.classList.toggle('on',b.dataset.per===p);renderMov()}
@@ -1635,7 +1644,12 @@ function movRows(){const de=$('mDe').value,ate=$('mAte').value,lj=$('mLoja').val
  return all.filter(r=>(!de||(r.data||'')>=de)&&(!ate||(r.data||'')<=ate)&&(!lj||lojaDe(r).includes(lj))&&(!mq||r.maq===mq)&&(!st||(st==='transito'?r.transfStatus==='transito':r.status===st))&&(!q&&!qt||(q&&((r.chassi||'').includes(q)||norm(r.nf||r.ov).includes(q)))||(qt&&(r.cliente||'').toLowerCase().includes(qt))))
   .sort((a,b)=>(b.data||'').localeCompare(a.data||'')||(b.criadoEm||'').localeCompare(a.criadoEm||''))}
 function detalhe(r){return r.tipo==='T'?(r.origem||'?')+' → '+(r.destino||'?')+(r.transporte?' · '+r.transporte:''):r.tipo==='E'?'Para '+(r.cliente||'cliente não informado')+(r.loja?' · loja '+r.loja:''):r.tipo==='R'?(r.cliente?'De '+r.cliente:'')+(r.loja?(r.cliente?' · ':'')+'loja '+r.loja:''):(r.loja?'Loja '+r.loja:'')}
-function renderMov(){if(!$('vMov').classList.contains('on'))return;const base=movRows(),rows=mTipo?base.filter(r=>r.tipo===mTipo||(mTipo==='E'&&r.tipo==='T')):base;
+function renderMov(){if(!$('vMov').classList.contains('on'))return;const base0=movRows();
+ const cc={};for(const r of base0){const c=catDe(r);cc[c]=cc[c]||{n:0,p:0};cc[c].n++;if(pendente(r))cc[c].p++}
+ const ordem=CATALOGO.cats.concat(['OUTROS']).filter(c=>cc[c]).concat(Object.keys(cc).filter(c=>!CATALOGO.cats.includes(c)&&c!=='OUTROS'));
+ if(mCat&&!cc[mCat])mCat='';
+ $('mPastas').innerHTML='<button type="button" class="pasta'+(mCat?'':' on')+'" data-cat=""><span class="pi">▦</span><b>Todas</b><span class="pn">'+base0.length+'</span></button>'+ordem.map(c=>'<button type="button" class="pasta'+(mCat===c?' on':'')+'" data-cat="'+esc(c)+'"><span class="pi">📁</span><b>'+esc(c)+'</b><span class="pl">'+esc(CAT_NOME[c]||'')+'</span><span class="pn">'+cc[c].n+(cc[c].p?' <em>'+cc[c].p+' pend.</em>':'')+'</span></button>').join('');
+ const base=mCat?base0.filter(r=>catDe(r)===mCat):base0,rows=mTipo?base.filter(r=>r.tipo===mTipo||(mTipo==='E'&&r.tipo==='T')):base;
  const c={R:0,E:0,T:0,M:0};for(const r of base)c[r.tipo]=(c[r.tipo]||0)+1;c.E+=c.T;
  $('mKpi').innerHTML=['','R','E'].map(t=>'<button type="button" class="kpi'+(mTipo===t?' on':'')+'" data-tp="'+t+'"><b>'+(t?c[t]:base.length)+'</b><span>'+(t?{R:'Recebimentos',E:'Entregas'}[t]:'Total')+'</span></button>').join('');
  $('mTitle').textContent=rows.length+(rows.length===1?' registro':' registros');$('mCsv').disabled=!rows.length;
@@ -1644,6 +1658,7 @@ function renderMov(){if(!$('vMov').classList.contains('on'))return;const base=mo
  $('mBody').innerHTML=rows.slice(0,500).map(vRow).join('')+(rows.length>500?'<p class="muted small">Mostrando 500 de '+rows.length+'. Use os filtros ou exporte o CSV.</p>':'')}
 function confBar(r){const n=Number(r.nota);if(r.nota===''||r.nota===undefined||r.nota===null||isNaN(n))return'<span class="cf none">—</span>';const c=n>=100?'ok':n>=80?'mid':'bad';return'<span class="cf '+c+'"><i style="width:'+Math.max(4,Math.min(100,n))+'%"></i></span><b class="cfn">'+n.toFixed(0)+'%</b>'}
 function vRow(r){return '<button type="button" class="vrow" data-ch="'+esc(r.chassi)+'" data-id="'+esc(r.id)+'"><span class="vt t'+r.tipo+'">'+(r.tipo==='R'?'↓':r.tipo==='M'?'⚙':'↑')+'</span><span class="vm"><b class="chc">'+esc(r.chassi)+'</b> <span class="muted">· '+esc(mName(r.maq))+'</span><br><span class="small">'+esc(tn(r))+' · '+esc(fdate(r.data))+'</span><br><span class="small muted">'+esc([detalhe(r),(r.nf||r.ov)&&'NF '+(r.nf||r.ov),r.autorNome||r.vistoriador].filter(Boolean).join(' · '))+'</span></span><span class="vr">'+confBar(r)+'<span class="tags">'+stTag(r)+'</span></span></button>'}
+$('mPastas').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){mCat=b.dataset.cat;renderMov()}});
 $('mKpi').addEventListener('click',e=>{const b=e.target.closest('[data-tp]');if(b){mTipo=b.dataset.tp;renderMov()}});
 $('mBody').addEventListener('click',e=>{const tr=e.target.closest('[data-ch]');if(tr){fichaBack='mov';openFicha(tr.dataset.ch,tr.dataset.id)}});
 $('mPer').addEventListener('click',e=>{const b=e.target.closest('[data-per]');if(b)setPer(b.dataset.per)});
