@@ -304,7 +304,7 @@ body.pv-on{overflow:hidden}
 .ad{flex:none;width:10px;height:10px;border-radius:50%}.ad.bad{background:#c62e1e}.ad.mid{background:#d98a1c}.ad.info{background:#2f6fa8}
 .allok{text-align:center;padding:18px 6px}.allok span{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#e3f2e8;color:#1d7a45;font-size:24px;font-weight:800;margin-bottom:6px}
 .cbig{display:flex;align-items:center;gap:14px;margin:4px 0 12px}.cbig b{flex:none;font-size:44px;line-height:1;color:var(--g);letter-spacing:-.02em}.cbig>span{min-width:0}#vMov .grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}#vMov .grid .wide{grid-column:1/-1}@media(max-width:700px){#vMov .grid{grid-template-columns:1fr 1fr}}
-.seg{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line)}.seg i{display:block}
+.cseg{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line)}.cseg i{display:block}
 .segl{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:10px}.segl button{display:flex;align-items:center;gap:6px;background:none;border:0;padding:4px 0;font:inherit;font-size:13px;color:inherit;cursor:pointer;text-align:left}.segl i{width:10px;height:10px;border-radius:3px}.segl b{margin-left:auto}
 .vlist{display:flex;flex-direction:column;gap:8px}
 .vrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;color:inherit;cursor:pointer}
@@ -1719,7 +1719,7 @@ function renderPainel(){if(!$('vPainel').classList.contains('on')||!me)return;
  const cs={analise:0,aprovado:0,reaberto:0,reprovado:0};for(const r of regs)cs[r.status||'analise']=(cs[r.status||'analise']||0)+1;const tot=Math.max(1,regs.length);
  const SEG=[['aprovado','Aprovadas','#1d7a45'],['analise','Em análise','#2f6fa8'],['reaberto','Reabertas','#d98a1c'],['reprovado','Reprovadas','#c62e1e']];
  $('pConf').innerHTML='<div class="cbig"><b>'+(med===null?'—':med.toFixed(0)+'%')+'</b><span>média de conformidade<br><span class="small muted">'+lim+' de '+okN.length+' vistorias sem nenhum problema</span></span></div>'+
-  '<div class="seg">'+SEG.map(([k,,c])=>cs[k]?'<i style="flex:'+cs[k]/tot+';background:'+c+'"></i>':'').join('')+'</div>'+
+  '<div class="cseg">'+SEG.map(([k,,c])=>cs[k]?'<i style="flex:'+cs[k]/tot+';background:'+c+'"></i>':'').join('')+'</div>'+
   '<div class="segl">'+SEG.map(([k,l,c])=>'<button type="button" data-pst="'+k+'"><i style="background:'+c+'"></i>'+l+' <b>'+cs[k]+'</b></button>').join('')+'</div>';
  // semanas
  const wk=[];const d0=new Date();d0.setHours(0,0,0,0);d0.setDate(d0.getDate()-((d0.getDay()+6)%7));for(let i=7;i>=0;i--){const s=new Date(d0);s.setDate(s.getDate()-i*7);const e=new Date(s);e.setDate(e.getDate()+6);const f=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');wk.push({de:f(s),ate:f(e),l:String(s.getDate()).padStart(2,'0')+'/'+String(s.getMonth()+1).padStart(2,'0'),c:{R:0,E:0,T:0,M:0}})}
