@@ -319,9 +319,9 @@ body.pv-on{overflow:hidden}
 .pasta .pi{font-size:20px;line-height:1}.pasta b{font-size:17px}.pasta .pl{font-size:11px;color:var(--mut)}.pasta .pn{font-size:13px;font-weight:700;margin-top:auto}.pasta .pn em{font-style:normal;color:#c62e1e;font-weight:700;margin-left:4px}
 .pasta.on{border-color:var(--g);background:#e9f3ec;box-shadow:inset 0 0 0 1px var(--g)}
 @media(max-width:700px){.pastas{grid-template-columns:repeat(3,minmax(0,1fr))}}
-#secs.passo .sec{display:none}#secs.passo .sec.pv-cs{display:block}#secs.passo .it{display:none}#secs.passo .it.pv-cur{display:block;border-top:0;padding-top:6px}
+#fimBox:not([hidden]){display:contents}#secs.passo .sec{display:none}#secs.passo .sec.pv-cs{display:block}#secs.passo .it{display:none}#secs.passo .it.pv-cur{display:block;border-top:0;padding-top:6px}
 #secs.passo .sec.pv-cs h3 .lnk{display:none}#secs.passo .it.pv-cur{min-height:220px}#secs.passo .it.pv-cur .lbl,#secs.passo .it.pv-cur>div:first-child{font-size:19px}#secs.passo .it.pv-cur .seg{display:flex;width:100%;margin:10px 0}#secs.passo .it.pv-cur .seg button{flex:1;padding:14px 0;font-size:17px}
-.pv-r{animation:pvR .22s ease-out}.pv-l{animation:pvL .22s ease-out}
+.pva-r{animation:pvR .22s ease-out}.pva-l{animation:pvL .22s ease-out}
 @keyframes pvR{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}@keyframes pvL{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
 .passotop{display:flex;justify-content:flex-end;margin:10px 0 -4px}
 .passobar{position:sticky;bottom:64px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;margin-top:10px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
@@ -563,6 +563,7 @@ body.pv-on{overflow:hidden}
       <div class="passotop" id="passoTop"></div>
       <div id="secs"></div>
       <div class="passobar" id="passoBar" hidden><button type="button" class="btn" id="pvAnt">‹ Anterior</button><span id="pvCont"></span><button type="button" class="btn pri" id="pvProx">Próximo ›</button></div>
+      <div id="fimBox">
       <div class="card sec">
         <h3>Fechamento</h3>
         <div class="grid">
@@ -590,6 +591,7 @@ body.pv-on{overflow:hidden}
           <div class="sig" data-sig="resp"><label>Quem entregou / recebeu <span class="req">*</span></label><div class="sigbox"><canvas></canvas><img alt="Assinatura salva" hidden></div><button type="button" class="lnk" data-sigclr="resp">Limpar / refazer</button></div>
           <div class="sig" data-sig="mot"><label>Motorista</label><div class="sigbox"><canvas></canvas><img alt="Assinatura salva" hidden></div><button type="button" class="lnk" data-sigclr="mot">Limpar / refazer</button></div>
         </div>
+      </div>
       </div>
       <div class="prog">
         <div><div class="small"><b id="pCount">0</b> de <span id="pTot">0</span> itens completos · <b id="pFoto" style="color:var(--or)">0</b> sem foto · <b id="pNo" style="color:var(--no)">0</b> com problema</div><div class="meter"><i id="pBar" style="width:0"></i></div></div>
@@ -1519,13 +1521,16 @@ let passo=(()=>{try{return localStorage.getItem('ck_passo')!=='0'}catch(e){retur
 const passoItens=()=>[...$('secs').querySelectorAll('.it')];
 function applyPasso(dir){const its=passoItens();$('passoBar').hidden=!passo||!its.length;
  $('passoTop').innerHTML=form&&form.maq?'<button type="button" class="lnk" id="pvTog">'+(passo?'☰ Ver lista completa':'▭ Responder uma pergunta por tela')+'</button>':'';
- $('secs').classList.toggle('passo',passo);if(!passo){for(const e of $('secs').querySelectorAll('.pv-cur,.pv-cs'))e.classList.remove('pv-cur','pv-cs','pv-r','pv-l');return}
- if(!its.length)return;passoIdx=Math.max(0,Math.min(passoIdx,its.length-1));
- for(const e of $('secs').querySelectorAll('.pv-cur,.pv-cs'))e.classList.remove('pv-cur','pv-cs','pv-r','pv-l');
- const c=its[passoIdx];c.classList.add('pv-cur');if(dir>0)c.classList.add('pv-r');if(dir<0)c.classList.add('pv-l');c.closest('.sec').classList.add('pv-cs');
+ $('secs').classList.toggle('passo',passo);$('fimBox').hidden=false;$('secs').hidden=false;if(!passo){for(const e of $('secs').querySelectorAll('.pv-cur,.pv-cs'))e.classList.remove('pv-cur','pv-cs','pva-r','pva-l');return}
+ if(!its.length)return;passoIdx=Math.max(0,Math.min(passoIdx,its.length));
+ const fim=passoIdx===its.length;$('fimBox').hidden=!fim;$('secs').hidden=fim;
+ if(fim){for(const e of $('secs').querySelectorAll('.pv-cur,.pv-cs'))e.classList.remove('pv-cur','pv-cs','pva-r','pva-l');$('pvCont').textContent='Fechamento e assinaturas';$('pvAnt').disabled=false;$('pvProx').hidden=true;;setTimeout(()=>{try{for(const k in sigSt)if(!sigSt[k].dirty&&!sigSt[k].id)sigSize()}catch(e){}},30);return}
+ $('pvProx').hidden=false;
+ for(const e of $('secs').querySelectorAll('.pv-cur,.pv-cs'))e.classList.remove('pv-cur','pv-cs','pva-r','pva-l');
+ const c=its[passoIdx];c.classList.add('pv-cur');if(dir>0)c.classList.add('pva-r');if(dir<0)c.classList.add('pva-l');c.closest('.sec').classList.add('pv-cs');
  $('pvCont').textContent=(passoIdx+1)+' de '+its.length;$('pvAnt').disabled=passoIdx===0;$('pvProx').textContent=passoIdx===its.length-1?'Concluir ✓':'Próximo ›'}
-function irPasso(d){const its=passoItens();if(d>0&&passoIdx>=its.length-1){const pend=its.findIndex(e=>!itemDone(form.itens[e.dataset.k]));if(pend>=0&&pend!==passoIdx){passoIdx=pend;toast('Ainda falta este item.');applyPasso(1)}else{passo=false;applyPasso(0);$('btSave').scrollIntoView({behavior:'smooth',block:'center'})}return}
- passoIdx+=d;applyPasso(d);const c=its[Math.max(0,Math.min(passoIdx,its.length-1))];if(c)c.closest('.sec').scrollIntoView({behavior:'smooth',block:'start'})}
+function irPasso(d){const its=passoItens();if(d>0&&passoIdx>=its.length-1){const pend=its.findIndex(e=>!itemDone(form.itens[e.dataset.k]));if(pend>=0&&pend!==passoIdx){passoIdx=pend;toast('Ainda falta este item.');applyPasso(1)}else{passoIdx=its.length;applyPasso(1);$('fimBox').scrollIntoView({behavior:'smooth',block:'start'})}return}
+ passoIdx+=d;applyPasso(d);const c=its[Math.max(0,Math.min(passoIdx,its.length-1))];if(c&&passoIdx<its.length)c.closest('.sec').scrollIntoView({behavior:'smooth',block:'start'})}
 $('pvAnt').onclick=()=>{clearTimeout(passoT);irPasso(-1)};$('pvProx').onclick=()=>{clearTimeout(passoT);irPasso(1)};
 $('passoTop').addEventListener('click',e=>{if(!e.target.closest('#pvTog'))return;passo=!passo;try{localStorage.setItem('ck_passo',passo?'1':'0')}catch(x){}
  if(passo){const its=passoItens();const f=its.findIndex(e=>!itemDone(form.itens[e.dataset.k]));passoIdx=f<0?0:f}applyPasso(0)});
@@ -1610,9 +1615,9 @@ $('fm').addEventListener('submit',async e=>{e.preventDefault();if(!db){toast('Ba
  for(const el of $('secs').querySelectorAll('.it.miss'))el.classList.remove('miss');
  if(miss.length){const sr=miss.filter(x=>!(form.itens[x.k]||{}).r).length,sf=miss.length-sr;
   for(const x of miss){const el=$('secs').querySelector('.it[data-k="'+x.k+'"]');el&&el.classList.add('miss')}
-  const first=$('secs').querySelector('.it.miss');first&&first.scrollIntoView({behavior:'smooth',block:'center'});
+  const first=$('secs').querySelector('.it.miss');if(passo&&first){passoIdx=passoItens().indexOf(first);applyPasso(-1)}first&&first.scrollIntoView({behavior:'smooth',block:'center'});
   toast('Não dá para salvar: '+[sr&&sr+' sem resposta',sf&&sf+' sem foto'].filter(Boolean).join(' e ')+'.');return}
- const sf=sigFaltando();if(sf.length){toast('Falta assinar: '+sf.map(k=>SIGS[k]).join(' e ')+'.');sigSt[sf[0]].el.scrollIntoView({behavior:'smooth',block:'center'});return}
+ const sf=sigFaltando();if(sf.length){toast('Falta assinar: '+sf.map(k=>SIGS[k]).join(' e ')+'.');if(passo){passoIdx=passoItens().length;applyPasso(0)}sigSt[sf[0]].el.scrollIntoView({behavior:'smooth',block:'center'});return}
  const semObs=list.filter(x=>isProb(x,form.itens[x.k])&&!(form.itens[x.k].o||'').trim()).length;
  if(semObs&&!await ask('Problemas sem descrição',semObs+' item(ns) com problema estão sem observação. Salvar mesmo assim?','Salvar assim'))return;
  if(navigator.onLine&&locIdsForm().length){$('btSave').disabled=true;await esperarFotos(n=>{$('btSave').textContent='Enviando fotos… faltam '+n})}

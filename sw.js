@@ -1,5 +1,5 @@
 // Service worker do Check-list de Máquinas – guarda a tela para abrir sem internet
-const CACHE = 'checklist-3808b9ab15';
+const CACHE = 'checklist-f32b68cf67';
 const BASE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
