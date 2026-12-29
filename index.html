@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 
 :root{color-scheme:light dark;
@@ -2076,12 +2076,16 @@ let primeiraCarga=true;
 function aplicarBoot(r,silent){me=r.me;isAdmin=me.papel==='admin';APPURL=r.url||APPURL;all=r.registros||[];ACOES=r.acoes||[];LOJAS=r.lojas||[];USERS=r.usuarios||[];applyModelos(r.modelos||[]);LISTAS=r.listas||{placas:[],transportadoras:[]};fillTransp();loaded=true;
   $('nvConta').textContent=me.nome.split(' ')[0];fillLists();if(primeiraCarga){primeiraCarga=false;$('pLoja').value=me.loja||'';$('aLoja').value=me.loja||''}renderList();renderMov();renderPainel();renderAcoes();renderFila();if(!silent){show('vPainel');renderPainel()}
   else if($('vFicha').classList.contains('on')&&curCh)openFicha(curCh,curId,true)}
-async function carregar(silent){try{const r=await api('bootstrap');aplicarBoot(r,silent);setTimeout(()=>sincronizar(),300);
+let cacheEm='';
+async function carregar(silent){
+ // abre na hora com os dados guardados do último acesso; os novos chegam logo em seguida
+ if(!me&&!silent){try{const c=await idbGet('boot_cache');if(c&&c.r&&c.tok===TOKEN&&!me){aplicarBoot(c.r,false);silent=true;cacheEm=c.em;$('offTag').hidden=false;$('offTag').textContent='Atualizando…'}}catch(x){}}
+ try{const r=await api('bootstrap');aplicarBoot(r,silent);setTimeout(()=>sincronizar(),300);
   try{await idbPut('boot_cache',{tok:TOKEN,em:new Date().toISOString(),r})}catch(e){}$('offTag').hidden=true}
- catch(e){if(e.rede&&!me){try{const c=await idbGet('boot_cache');if(c&&c.r&&c.tok===TOKEN){aplicarBoot(c.r,silent);$('offTag').hidden=false;$('offTag').textContent='Sem internet · dados de '+new Date(c.em).toLocaleString('pt-BR');return}}catch(x){}}
+ catch(e){if(e.rede&&me&&cacheEm){$('offTag').textContent='Sem internet · dados de '+new Date(cacheEm).toLocaleString('pt-BR');return}if(e.rede&&!me){try{const c=await idbGet('boot_cache');if(c&&c.r&&c.tok===TOKEN){aplicarBoot(c.r,silent);$('offTag').hidden=false;$('offTag').textContent='Sem internet · dados de '+new Date(c.em).toLocaleString('pt-BR');return}}catch(x){}}
   if(!silent){if(TOKEN){toast(e.message)}if(!me&&!e.rede)show('vLogin');if(!me&&e.rede){$('lgErr').textContent='Sem internet. Entre uma vez com internet neste aparelho para usar offline.';show('vLogin')}}}}
 $('btRef').onclick=async()=>{$('btRef').disabled=true;fullBy={};await carregar(true);$('btRef').disabled=false;toast('Lista atualizada.')};
-setInterval(()=>{if(me&&!document.hidden&&['vBusca','vMov','vPainel','vAcoes'].some(v=>$(v).classList.contains('on')))carregar(true)},120000);
+setInterval(()=>{if(me&&!document.hidden&&navigator.onLine&&['vBusca','vMov','vPainel','vAcoes'].some(v=>$(v).classList.contains('on')))carregar(true)},300000);
 
 function renderConta(){if(!me)return;$('cNome').textContent=me.nome;$('cPapel').textContent=({admin:'Administrador',gestor:'Gestor da loja',vistoriador:'Vistoriador'}[me.papel]||'')+(me.loja?' · loja '+me.loja:'');$('admBox').hidden=!isAdmin;if(isAdmin){$('lojTxt').value=LOJAS.join('\n');$('trpPlacas').value=(LISTAS.placas||[]).join('\n');$('trpNomes').value=(LISTAS.transportadoras||[]).join('\n');loadUsers()}}
 $('lojForm').addEventListener('submit',async e=>{e.preventDefault();const l=$('lojTxt').value.split('\n').map(x=>x.trim()).filter(Boolean);try{const r=await api('saveLojas',l);LOJAS=r.lojas;fillLists();toast('Lojas salvas.')}catch(err){toast(err.message)}});
